@@ -6566,11 +6566,11 @@ class IntegrationsApi:
         self,
         capability: StrictStr,
         execute_integration_capability_request: ExecuteIntegrationCapabilityRequest,
-        x_lumenreach_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
-        x_lumenreach_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
+        x_reacon_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -6593,16 +6593,16 @@ class IntegrationsApi:
         :type capability: str
         :param execute_integration_capability_request: (required)
         :type execute_integration_capability_request: ExecuteIntegrationCapabilityRequest
-        :param x_lumenreach_integration: Optional origin signing profile. If any origin header is present, all five are required.
-        :type x_lumenreach_integration: str
-        :param x_lumenreach_install_id: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_install_id: str
-        :param x_lumenreach_timestamp: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_timestamp: str
-        :param x_lumenreach_event_id: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_event_id: str
-        :param x_lumenreach_signature: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_signature: str
+        :param x_reacon_integration: Optional origin signing profile. If any origin header is present, all five are required.
+        :type x_reacon_integration: str
+        :param x_reacon_install_id: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_install_id: str
+        :param x_reacon_timestamp: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_timestamp: str
+        :param x_reacon_event_id: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_event_id: str
+        :param x_reacon_signature: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_signature: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6628,11 +6628,11 @@ class IntegrationsApi:
         _param = self._execute_integration_capability_serialize(
             capability=capability,
             execute_integration_capability_request=execute_integration_capability_request,
-            x_lumenreach_integration=x_lumenreach_integration,
-            x_lumenreach_install_id=x_lumenreach_install_id,
-            x_lumenreach_timestamp=x_lumenreach_timestamp,
-            x_lumenreach_event_id=x_lumenreach_event_id,
-            x_lumenreach_signature=x_lumenreach_signature,
+            x_reacon_integration=x_reacon_integration,
+            x_reacon_install_id=x_reacon_install_id,
+            x_reacon_timestamp=x_reacon_timestamp,
+            x_reacon_event_id=x_reacon_event_id,
+            x_reacon_signature=x_reacon_signature,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6666,11 +6666,11 @@ class IntegrationsApi:
         self,
         capability: StrictStr,
         execute_integration_capability_request: ExecuteIntegrationCapabilityRequest,
-        x_lumenreach_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
-        x_lumenreach_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
+        x_reacon_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -6693,16 +6693,16 @@ class IntegrationsApi:
         :type capability: str
         :param execute_integration_capability_request: (required)
         :type execute_integration_capability_request: ExecuteIntegrationCapabilityRequest
-        :param x_lumenreach_integration: Optional origin signing profile. If any origin header is present, all five are required.
-        :type x_lumenreach_integration: str
-        :param x_lumenreach_install_id: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_install_id: str
-        :param x_lumenreach_timestamp: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_timestamp: str
-        :param x_lumenreach_event_id: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_event_id: str
-        :param x_lumenreach_signature: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_signature: str
+        :param x_reacon_integration: Optional origin signing profile. If any origin header is present, all five are required.
+        :type x_reacon_integration: str
+        :param x_reacon_install_id: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_install_id: str
+        :param x_reacon_timestamp: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_timestamp: str
+        :param x_reacon_event_id: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_event_id: str
+        :param x_reacon_signature: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_signature: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6728,11 +6728,11 @@ class IntegrationsApi:
         _param = self._execute_integration_capability_serialize(
             capability=capability,
             execute_integration_capability_request=execute_integration_capability_request,
-            x_lumenreach_integration=x_lumenreach_integration,
-            x_lumenreach_install_id=x_lumenreach_install_id,
-            x_lumenreach_timestamp=x_lumenreach_timestamp,
-            x_lumenreach_event_id=x_lumenreach_event_id,
-            x_lumenreach_signature=x_lumenreach_signature,
+            x_reacon_integration=x_reacon_integration,
+            x_reacon_install_id=x_reacon_install_id,
+            x_reacon_timestamp=x_reacon_timestamp,
+            x_reacon_event_id=x_reacon_event_id,
+            x_reacon_signature=x_reacon_signature,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6766,11 +6766,11 @@ class IntegrationsApi:
         self,
         capability: StrictStr,
         execute_integration_capability_request: ExecuteIntegrationCapabilityRequest,
-        x_lumenreach_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
-        x_lumenreach_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
+        x_reacon_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -6793,16 +6793,16 @@ class IntegrationsApi:
         :type capability: str
         :param execute_integration_capability_request: (required)
         :type execute_integration_capability_request: ExecuteIntegrationCapabilityRequest
-        :param x_lumenreach_integration: Optional origin signing profile. If any origin header is present, all five are required.
-        :type x_lumenreach_integration: str
-        :param x_lumenreach_install_id: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_install_id: str
-        :param x_lumenreach_timestamp: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_timestamp: str
-        :param x_lumenreach_event_id: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_event_id: str
-        :param x_lumenreach_signature: Required together with the other Segment origin headers when origin signing is used.
-        :type x_lumenreach_signature: str
+        :param x_reacon_integration: Optional origin signing profile. If any origin header is present, all five are required.
+        :type x_reacon_integration: str
+        :param x_reacon_install_id: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_install_id: str
+        :param x_reacon_timestamp: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_timestamp: str
+        :param x_reacon_event_id: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_event_id: str
+        :param x_reacon_signature: Required together with the other Segment origin headers when origin signing is used.
+        :type x_reacon_signature: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6828,11 +6828,11 @@ class IntegrationsApi:
         _param = self._execute_integration_capability_serialize(
             capability=capability,
             execute_integration_capability_request=execute_integration_capability_request,
-            x_lumenreach_integration=x_lumenreach_integration,
-            x_lumenreach_install_id=x_lumenreach_install_id,
-            x_lumenreach_timestamp=x_lumenreach_timestamp,
-            x_lumenreach_event_id=x_lumenreach_event_id,
-            x_lumenreach_signature=x_lumenreach_signature,
+            x_reacon_integration=x_reacon_integration,
+            x_reacon_install_id=x_reacon_install_id,
+            x_reacon_timestamp=x_reacon_timestamp,
+            x_reacon_event_id=x_reacon_event_id,
+            x_reacon_signature=x_reacon_signature,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6862,11 +6862,11 @@ class IntegrationsApi:
         self,
         capability: StrictStr,
         execute_integration_capability_request: ExecuteIntegrationCapabilityRequest,
-        x_lumenreach_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
-        x_lumenreach_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
+        x_reacon_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -6890,11 +6890,11 @@ class IntegrationsApi:
             self.execute_integration_capability(
                 capability=capability,
                 execute_integration_capability_request=execute_integration_capability_request,
-                x_lumenreach_integration=x_lumenreach_integration,
-                x_lumenreach_install_id=x_lumenreach_install_id,
-                x_lumenreach_timestamp=x_lumenreach_timestamp,
-                x_lumenreach_event_id=x_lumenreach_event_id,
-                x_lumenreach_signature=x_lumenreach_signature,
+                x_reacon_integration=x_reacon_integration,
+                x_reacon_install_id=x_reacon_install_id,
+                x_reacon_timestamp=x_reacon_timestamp,
+                x_reacon_event_id=x_reacon_event_id,
+                x_reacon_signature=x_reacon_signature,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -6909,11 +6909,11 @@ class IntegrationsApi:
         self,
         capability: StrictStr,
         execute_integration_capability_request: ExecuteIntegrationCapabilityRequest,
-        x_lumenreach_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
-        x_lumenreach_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
+        x_reacon_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -6937,11 +6937,11 @@ class IntegrationsApi:
             self.execute_integration_capability_with_http_info(
                 capability=capability,
                 execute_integration_capability_request=execute_integration_capability_request,
-                x_lumenreach_integration=x_lumenreach_integration,
-                x_lumenreach_install_id=x_lumenreach_install_id,
-                x_lumenreach_timestamp=x_lumenreach_timestamp,
-                x_lumenreach_event_id=x_lumenreach_event_id,
-                x_lumenreach_signature=x_lumenreach_signature,
+                x_reacon_integration=x_reacon_integration,
+                x_reacon_install_id=x_reacon_install_id,
+                x_reacon_timestamp=x_reacon_timestamp,
+                x_reacon_event_id=x_reacon_event_id,
+                x_reacon_signature=x_reacon_signature,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -6956,11 +6956,11 @@ class IntegrationsApi:
         self,
         capability: StrictStr,
         execute_integration_capability_request: ExecuteIntegrationCapabilityRequest,
-        x_lumenreach_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
-        x_lumenreach_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
-        x_lumenreach_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_integration: Annotated[Optional[StrictStr], Field(description="Optional origin signing profile. If any origin header is present, all five are required.")] = None,
+        x_reacon_install_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_timestamp: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_event_id: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
+        x_reacon_signature: Annotated[Optional[StrictStr], Field(description="Required together with the other Segment origin headers when origin signing is used.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -6984,11 +6984,11 @@ class IntegrationsApi:
             self.execute_integration_capability_without_preload_content(
                 capability=capability,
                 execute_integration_capability_request=execute_integration_capability_request,
-                x_lumenreach_integration=x_lumenreach_integration,
-                x_lumenreach_install_id=x_lumenreach_install_id,
-                x_lumenreach_timestamp=x_lumenreach_timestamp,
-                x_lumenreach_event_id=x_lumenreach_event_id,
-                x_lumenreach_signature=x_lumenreach_signature,
+                x_reacon_integration=x_reacon_integration,
+                x_reacon_install_id=x_reacon_install_id,
+                x_reacon_timestamp=x_reacon_timestamp,
+                x_reacon_event_id=x_reacon_event_id,
+                x_reacon_signature=x_reacon_signature,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -7002,11 +7002,11 @@ class IntegrationsApi:
         self,
         capability,
         execute_integration_capability_request,
-        x_lumenreach_integration,
-        x_lumenreach_install_id,
-        x_lumenreach_timestamp,
-        x_lumenreach_event_id,
-        x_lumenreach_signature,
+        x_reacon_integration,
+        x_reacon_install_id,
+        x_reacon_timestamp,
+        x_reacon_event_id,
+        x_reacon_signature,
         _request_auth,
         _content_type,
         _headers,
@@ -7032,16 +7032,16 @@ class IntegrationsApi:
             _path_params['capability'] = capability
         # process the query parameters
         # process the header parameters
-        if x_lumenreach_integration is not None:
-            _header_params['x-lumenreach-integration'] = x_lumenreach_integration
-        if x_lumenreach_install_id is not None:
-            _header_params['x-lumenreach-install-id'] = x_lumenreach_install_id
-        if x_lumenreach_timestamp is not None:
-            _header_params['x-lumenreach-timestamp'] = x_lumenreach_timestamp
-        if x_lumenreach_event_id is not None:
-            _header_params['x-lumenreach-event-id'] = x_lumenreach_event_id
-        if x_lumenreach_signature is not None:
-            _header_params['x-lumenreach-signature'] = x_lumenreach_signature
+        if x_reacon_integration is not None:
+            _header_params['x-reacon-integration'] = x_reacon_integration
+        if x_reacon_install_id is not None:
+            _header_params['x-reacon-install-id'] = x_reacon_install_id
+        if x_reacon_timestamp is not None:
+            _header_params['x-reacon-timestamp'] = x_reacon_timestamp
+        if x_reacon_event_id is not None:
+            _header_params['x-reacon-event-id'] = x_reacon_event_id
+        if x_reacon_signature is not None:
+            _header_params['x-reacon-signature'] = x_reacon_signature
         # process the form parameters
         # process the body parameter
         if execute_integration_capability_request is not None:

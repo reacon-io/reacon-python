@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "family": "python",
-  "packageVersion": "7.0.0b1",
-  "canonicalVersion": "7.0.0-beta.1",
+  "packageVersion": "8.0.0b1",
+  "canonicalVersion": "8.0.0-beta.1",
   "image": "python@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
-  "contractSha256": "81f91e8d21728d5cb9f6e68a24f72ae8b36d55ae0ef783da266a2145e7d14de4",
+  "contractSha256": "546f40915f59bce0fe69cb3cfadbce16ea34e56111a1582b3a69d77097d8b901",
   "recordingIndexSha256": "063ea925b10d8c658ad6438e472ac62d1ffa0519b848cfa00f1a13e2d2906279",
   "recordedScenarios": 242,
   "files": {
@@ -33,7 +33,7 @@
     "streams/fixed-origin/httpx_fixture.py": "a21d9e7cf4719684bb3d92558f6da0ee020a4d01856453ed930402df1ce20c4f",
     "fixed-origin/proxy.mjs": "3adfbce107f0ff95bce3ffbbb84174f048f46fab77e7844c9069b1497b5d8a5b",
     "streams/fixed-origin/proxy.mjs": "3adfbce107f0ff95bce3ffbbb84174f048f46fab77e7844c9069b1497b5d8a5b",
-    "http-python.py": "5c6940780968a5cef137840f92773b1aa2d3999c831d534ac265fce82a56e2e1",
+    "http-python.py": "d137794b4a9ca01aa9fbdccf4ad90ccb83f29dd6076aa795e03683615f4df7f2",
     "stream-node-package.mjs": "2ceeaae323831236c449cdc459d9f72f60064d594d3abd69693158d3c2b8decb",
     "stream-python-package.py": "d977782469f699b2d873e1051f8fc9e57062077a735d0f8fb328cde079b8dd77",
     "stream-ruby-package.rb": "e7cb06ffc005e2d303142ce692625dba418093ad7030fc9a9235b9a069ca29de",
@@ -80,7 +80,7 @@
       "sync"
     ],
     "minimumTests": 39,
-    "testSha256": "5c6940780968a5cef137840f92773b1aa2d3999c831d534ac265fce82a56e2e1"
+    "testSha256": "d137794b4a9ca01aa9fbdccf4ad90ccb83f29dd6076aa795e03683615f4df7f2"
   },
   "evidence": "reviewed-response-package-consumers-and-synthetic-streaming",
   "streamingIsolation": "retained-packages-without-source",

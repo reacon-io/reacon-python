@@ -434,8 +434,8 @@ class EmailsApi:
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -452,7 +452,7 @@ class EmailsApi:
     ) -> EmailMentionsPage:
         """List sources mentioning an email
 
-        Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 
         :param email: (required)
         :type email: str
@@ -460,10 +460,10 @@ class EmailsApi:
         :type limit: int
         :param cursor:
         :type cursor: str
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
-        :param x_lr_cursor: Overrides the query cursor.
-        :type x_lr_cursor: str
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
+        :param x_reacon_cursor: Overrides the query cursor.
+        :type x_reacon_cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -490,8 +490,8 @@ class EmailsApi:
             email=email,
             limit=limit,
             cursor=cursor,
-            x_lr_limit=x_lr_limit,
-            x_lr_cursor=x_lr_cursor,
+            x_reacon_limit=x_reacon_limit,
+            x_reacon_cursor=x_reacon_cursor,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -524,8 +524,8 @@ class EmailsApi:
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -542,7 +542,7 @@ class EmailsApi:
     ) -> ApiResponse[EmailMentionsPage]:
         """List sources mentioning an email
 
-        Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 
         :param email: (required)
         :type email: str
@@ -550,10 +550,10 @@ class EmailsApi:
         :type limit: int
         :param cursor:
         :type cursor: str
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
-        :param x_lr_cursor: Overrides the query cursor.
-        :type x_lr_cursor: str
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
+        :param x_reacon_cursor: Overrides the query cursor.
+        :type x_reacon_cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -580,8 +580,8 @@ class EmailsApi:
             email=email,
             limit=limit,
             cursor=cursor,
-            x_lr_limit=x_lr_limit,
-            x_lr_cursor=x_lr_cursor,
+            x_reacon_limit=x_reacon_limit,
+            x_reacon_cursor=x_reacon_cursor,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -614,8 +614,8 @@ class EmailsApi:
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -632,7 +632,7 @@ class EmailsApi:
     ) -> RESTResponseType:
         """List sources mentioning an email
 
-        Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 
         :param email: (required)
         :type email: str
@@ -640,10 +640,10 @@ class EmailsApi:
         :type limit: int
         :param cursor:
         :type cursor: str
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
-        :param x_lr_cursor: Overrides the query cursor.
-        :type x_lr_cursor: str
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
+        :param x_reacon_cursor: Overrides the query cursor.
+        :type x_reacon_cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -670,8 +670,8 @@ class EmailsApi:
             email=email,
             limit=limit,
             cursor=cursor,
-            x_lr_limit=x_lr_limit,
-            x_lr_cursor=x_lr_cursor,
+            x_reacon_limit=x_reacon_limit,
+            x_reacon_cursor=x_reacon_cursor,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -700,8 +700,8 @@ class EmailsApi:
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -726,8 +726,8 @@ class EmailsApi:
                 email=email,
                 limit=limit,
                 cursor=cursor,
-                x_lr_limit=x_lr_limit,
-                x_lr_cursor=x_lr_cursor,
+                x_reacon_limit=x_reacon_limit,
+                x_reacon_cursor=x_reacon_cursor,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -743,8 +743,8 @@ class EmailsApi:
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -769,8 +769,8 @@ class EmailsApi:
                 email=email,
                 limit=limit,
                 cursor=cursor,
-                x_lr_limit=x_lr_limit,
-                x_lr_cursor=x_lr_cursor,
+                x_reacon_limit=x_reacon_limit,
+                x_reacon_cursor=x_reacon_cursor,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -786,8 +786,8 @@ class EmailsApi:
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -812,8 +812,8 @@ class EmailsApi:
                 email=email,
                 limit=limit,
                 cursor=cursor,
-                x_lr_limit=x_lr_limit,
-                x_lr_cursor=x_lr_cursor,
+                x_reacon_limit=x_reacon_limit,
+                x_reacon_cursor=x_reacon_cursor,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -828,8 +828,8 @@ class EmailsApi:
         email,
         limit,
         cursor,
-        x_lr_limit,
-        x_lr_cursor,
+        x_reacon_limit,
+        x_reacon_cursor,
         _request_auth,
         _content_type,
         _headers,
@@ -863,10 +863,10 @@ class EmailsApi:
             _query_params.append(('cursor', cursor))
             
         # process the header parameters
-        if x_lr_limit is not None:
-            _header_params['x-lr-limit'] = x_lr_limit
-        if x_lr_cursor is not None:
-            _header_params['x-lr-cursor'] = x_lr_cursor
+        if x_reacon_limit is not None:
+            _header_params['x-reacon-limit'] = x_reacon_limit
+        if x_reacon_cursor is not None:
+            _header_params['x-reacon-cursor'] = x_reacon_cursor
         # process the form parameters
         # process the body parameter
 
@@ -911,8 +911,8 @@ class EmailsApi:
         cursor: Optional[StrictStr] = None,
         sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -929,7 +929,7 @@ class EmailsApi:
     ) -> EmailPage:
         """List and reveal emails for a domain
 
-        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 
         :param domain: (required)
         :type domain: str
@@ -943,10 +943,10 @@ class EmailsApi:
         :type sources_limit: int
         :param only_if_free:
         :type only_if_free: str
-        :param x_lr_cursor: Overrides the query cursor.
-        :type x_lr_cursor: str
-        :param x_lr_limit: Page size; capped by the query limit when both are provided.
-        :type x_lr_limit: int
+        :param x_reacon_cursor: Overrides the query cursor.
+        :type x_reacon_cursor: str
+        :param x_reacon_limit: Page size; capped by the query limit when both are provided.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -976,8 +976,8 @@ class EmailsApi:
             cursor=cursor,
             sources_limit=sources_limit,
             only_if_free=only_if_free,
-            x_lr_cursor=x_lr_cursor,
-            x_lr_limit=x_lr_limit,
+            x_reacon_cursor=x_reacon_cursor,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1013,8 +1013,8 @@ class EmailsApi:
         cursor: Optional[StrictStr] = None,
         sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1031,7 +1031,7 @@ class EmailsApi:
     ) -> ApiResponse[EmailPage]:
         """List and reveal emails for a domain
 
-        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 
         :param domain: (required)
         :type domain: str
@@ -1045,10 +1045,10 @@ class EmailsApi:
         :type sources_limit: int
         :param only_if_free:
         :type only_if_free: str
-        :param x_lr_cursor: Overrides the query cursor.
-        :type x_lr_cursor: str
-        :param x_lr_limit: Page size; capped by the query limit when both are provided.
-        :type x_lr_limit: int
+        :param x_reacon_cursor: Overrides the query cursor.
+        :type x_reacon_cursor: str
+        :param x_reacon_limit: Page size; capped by the query limit when both are provided.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1078,8 +1078,8 @@ class EmailsApi:
             cursor=cursor,
             sources_limit=sources_limit,
             only_if_free=only_if_free,
-            x_lr_cursor=x_lr_cursor,
-            x_lr_limit=x_lr_limit,
+            x_reacon_cursor=x_reacon_cursor,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1115,8 +1115,8 @@ class EmailsApi:
         cursor: Optional[StrictStr] = None,
         sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1133,7 +1133,7 @@ class EmailsApi:
     ) -> RESTResponseType:
         """List and reveal emails for a domain
 
-        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 
         :param domain: (required)
         :type domain: str
@@ -1147,10 +1147,10 @@ class EmailsApi:
         :type sources_limit: int
         :param only_if_free:
         :type only_if_free: str
-        :param x_lr_cursor: Overrides the query cursor.
-        :type x_lr_cursor: str
-        :param x_lr_limit: Page size; capped by the query limit when both are provided.
-        :type x_lr_limit: int
+        :param x_reacon_cursor: Overrides the query cursor.
+        :type x_reacon_cursor: str
+        :param x_reacon_limit: Page size; capped by the query limit when both are provided.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1180,8 +1180,8 @@ class EmailsApi:
             cursor=cursor,
             sources_limit=sources_limit,
             only_if_free=only_if_free,
-            x_lr_cursor=x_lr_cursor,
-            x_lr_limit=x_lr_limit,
+            x_reacon_cursor=x_reacon_cursor,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1213,8 +1213,8 @@ class EmailsApi:
         cursor: Optional[StrictStr] = None,
         sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1242,8 +1242,8 @@ class EmailsApi:
                 cursor=cursor,
                 sources_limit=sources_limit,
                 only_if_free=only_if_free,
-                x_lr_cursor=x_lr_cursor,
-                x_lr_limit=x_lr_limit,
+                x_reacon_cursor=x_reacon_cursor,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1262,8 +1262,8 @@ class EmailsApi:
         cursor: Optional[StrictStr] = None,
         sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1291,8 +1291,8 @@ class EmailsApi:
                 cursor=cursor,
                 sources_limit=sources_limit,
                 only_if_free=only_if_free,
-                x_lr_cursor=x_lr_cursor,
-                x_lr_limit=x_lr_limit,
+                x_reacon_cursor=x_reacon_cursor,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1311,8 +1311,8 @@ class EmailsApi:
         cursor: Optional[StrictStr] = None,
         sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
-        x_lr_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
+        x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1340,8 +1340,8 @@ class EmailsApi:
                 cursor=cursor,
                 sources_limit=sources_limit,
                 only_if_free=only_if_free,
-                x_lr_cursor=x_lr_cursor,
-                x_lr_limit=x_lr_limit,
+                x_reacon_cursor=x_reacon_cursor,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1359,8 +1359,8 @@ class EmailsApi:
         cursor,
         sources_limit,
         only_if_free,
-        x_lr_cursor,
-        x_lr_limit,
+        x_reacon_cursor,
+        x_reacon_limit,
         _request_auth,
         _content_type,
         _headers,
@@ -1408,10 +1408,10 @@ class EmailsApi:
             _query_params.append(('onlyIfFree', only_if_free))
             
         # process the header parameters
-        if x_lr_cursor is not None:
-            _header_params['x-lr-cursor'] = x_lr_cursor
-        if x_lr_limit is not None:
-            _header_params['x-lr-limit'] = x_lr_limit
+        if x_reacon_cursor is not None:
+            _header_params['x-reacon-cursor'] = x_reacon_cursor
+        if x_reacon_limit is not None:
+            _header_params['x-reacon-limit'] = x_reacon_limit
         # process the form parameters
         # process the body parameter
 
@@ -1452,7 +1452,7 @@ class EmailsApi:
         self,
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1475,8 +1475,8 @@ class EmailsApi:
         :type email: str
         :param limit:
         :type limit: int
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1502,7 +1502,7 @@ class EmailsApi:
         _param = self._reveal_email_serialize(
             email=email,
             limit=limit,
-            x_lr_limit=x_lr_limit,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1536,7 +1536,7 @@ class EmailsApi:
         self,
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1559,8 +1559,8 @@ class EmailsApi:
         :type email: str
         :param limit:
         :type limit: int
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1586,7 +1586,7 @@ class EmailsApi:
         _param = self._reveal_email_serialize(
             email=email,
             limit=limit,
-            x_lr_limit=x_lr_limit,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1620,7 +1620,7 @@ class EmailsApi:
         self,
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1643,8 +1643,8 @@ class EmailsApi:
         :type email: str
         :param limit:
         :type limit: int
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1670,7 +1670,7 @@ class EmailsApi:
         _param = self._reveal_email_serialize(
             email=email,
             limit=limit,
-            x_lr_limit=x_lr_limit,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1700,7 +1700,7 @@ class EmailsApi:
         self,
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1724,7 +1724,7 @@ class EmailsApi:
             self.reveal_email(
                 email=email,
                 limit=limit,
-                x_lr_limit=x_lr_limit,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1739,7 +1739,7 @@ class EmailsApi:
         self,
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1763,7 +1763,7 @@ class EmailsApi:
             self.reveal_email_with_http_info(
                 email=email,
                 limit=limit,
-                x_lr_limit=x_lr_limit,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1778,7 +1778,7 @@ class EmailsApi:
         self,
         email: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1802,7 +1802,7 @@ class EmailsApi:
             self.reveal_email_without_preload_content(
                 email=email,
                 limit=limit,
-                x_lr_limit=x_lr_limit,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1816,7 +1816,7 @@ class EmailsApi:
         self,
         email,
         limit,
-        x_lr_limit,
+        x_reacon_limit,
         _request_auth,
         _content_type,
         _headers,
@@ -1846,8 +1846,8 @@ class EmailsApi:
             _query_params.append(('limit', limit))
             
         # process the header parameters
-        if x_lr_limit is not None:
-            _header_params['x-lr-limit'] = x_lr_limit
+        if x_reacon_limit is not None:
+            _header_params['x-reacon-limit'] = x_reacon_limit
         # process the form parameters
         # process the body parameter
 
@@ -1888,7 +1888,7 @@ class EmailsApi:
         self,
         id: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1911,8 +1911,8 @@ class EmailsApi:
         :type id: str
         :param limit:
         :type limit: int
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1938,7 +1938,7 @@ class EmailsApi:
         _param = self._reveal_email_by_id_serialize(
             id=id,
             limit=limit,
-            x_lr_limit=x_lr_limit,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1972,7 +1972,7 @@ class EmailsApi:
         self,
         id: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1995,8 +1995,8 @@ class EmailsApi:
         :type id: str
         :param limit:
         :type limit: int
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2022,7 +2022,7 @@ class EmailsApi:
         _param = self._reveal_email_by_id_serialize(
             id=id,
             limit=limit,
-            x_lr_limit=x_lr_limit,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2056,7 +2056,7 @@ class EmailsApi:
         self,
         id: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2079,8 +2079,8 @@ class EmailsApi:
         :type id: str
         :param limit:
         :type limit: int
-        :param x_lr_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_lr_limit: int
+        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
+        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2106,7 +2106,7 @@ class EmailsApi:
         _param = self._reveal_email_by_id_serialize(
             id=id,
             limit=limit,
-            x_lr_limit=x_lr_limit,
+            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2136,7 +2136,7 @@ class EmailsApi:
         self,
         id: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2160,7 +2160,7 @@ class EmailsApi:
             self.reveal_email_by_id(
                 id=id,
                 limit=limit,
-                x_lr_limit=x_lr_limit,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2175,7 +2175,7 @@ class EmailsApi:
         self,
         id: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2199,7 +2199,7 @@ class EmailsApi:
             self.reveal_email_by_id_with_http_info(
                 id=id,
                 limit=limit,
-                x_lr_limit=x_lr_limit,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2214,7 +2214,7 @@ class EmailsApi:
         self,
         id: StrictStr,
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_lr_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2238,7 +2238,7 @@ class EmailsApi:
             self.reveal_email_by_id_without_preload_content(
                 id=id,
                 limit=limit,
-                x_lr_limit=x_lr_limit,
+                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2252,7 +2252,7 @@ class EmailsApi:
         self,
         id,
         limit,
-        x_lr_limit,
+        x_reacon_limit,
         _request_auth,
         _content_type,
         _headers,
@@ -2282,8 +2282,8 @@ class EmailsApi:
             _query_params.append(('limit', limit))
             
         # process the header parameters
-        if x_lr_limit is not None:
-            _header_params['x-lr-limit'] = x_lr_limit
+        if x_reacon_limit is not None:
+            _header_params['x-reacon-limit'] = x_reacon_limit
         # process the form parameters
         # process the body parameter
 
