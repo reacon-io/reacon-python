@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "6.0.2b1"
+__version__ = "7.0.0b1"
 
 # Define package exports
 __all__ = [
@@ -412,7 +412,6 @@ __all__ = [
     "MailPostInboxByMessageIdReplyResponse200",
     "MailPostInboxByMessageIdRequest",
     "MailPostInboxByMessageIdResponse200",
-    "MailPostInboxByMessageIdResponse200Message",
     "MailPostMailboxesManualRequest",
     "MailPostMailboxesManualRequestImap",
     "MailPostMailboxesManualRequestSmtp",
@@ -1087,7 +1086,6 @@ from reacon_sdk.models.mail_post_inbox_by_message_id_reply_request import MailPo
 from reacon_sdk.models.mail_post_inbox_by_message_id_reply_response200 import MailPostInboxByMessageIdReplyResponse200 as MailPostInboxByMessageIdReplyResponse200
 from reacon_sdk.models.mail_post_inbox_by_message_id_request import MailPostInboxByMessageIdRequest as MailPostInboxByMessageIdRequest
 from reacon_sdk.models.mail_post_inbox_by_message_id_response200 import MailPostInboxByMessageIdResponse200 as MailPostInboxByMessageIdResponse200
-from reacon_sdk.models.mail_post_inbox_by_message_id_response200_message import MailPostInboxByMessageIdResponse200Message as MailPostInboxByMessageIdResponse200Message
 from reacon_sdk.models.mail_post_mailboxes_manual_request import MailPostMailboxesManualRequest as MailPostMailboxesManualRequest
 from reacon_sdk.models.mail_post_mailboxes_manual_request_imap import MailPostMailboxesManualRequestImap as MailPostMailboxesManualRequestImap
 from reacon_sdk.models.mail_post_mailboxes_manual_request_smtp import MailPostMailboxesManualRequestSmtp as MailPostMailboxesManualRequestSmtp

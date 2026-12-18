@@ -28,7 +28,7 @@ class MailPostInboxByMessageIdResponse200(BaseModel):
     """
     MailPostInboxByMessageIdResponse200
     """ # noqa: E501
-    message: Optional[MailInboxMessageRecord]
+    message: MailInboxMessageRecord
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["message"]
 
@@ -82,8 +82,6 @@ class MailPostInboxByMessageIdResponse200(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
-        if self.message is None and "message" in self.model_fields_set:
-            _dict['message'] = None
         return _dict
 
     @classmethod
