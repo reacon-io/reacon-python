@@ -15,6 +15,335 @@ var init_generator = __esm({
   }
 });
 
+// scripts/public-api/lib/release-versions.mjs
+function parseReleaseVersion(version) {
+  if (typeof version !== "string" || version.length > 64) throw new Error("Invalid canonical release version");
+  const match = PATTERN.exec(version);
+  if (!match) throw new Error("Use X.Y.Z or X.Y.Z-(alpha|beta|rc).N with N >= 1");
+  const core = match.slice(1, 4).map(Number);
+  const sequence = match[5] === void 0 ? null : Number(match[5]);
+  if (core.some((number) => !Number.isSafeInteger(number) || number > 65534) || sequence !== null && (!Number.isSafeInteger(sequence) || sequence > 2147483647)) throw new Error("Release version exceeds the cross-language numeric limits");
+  return { canonical: version, core, base: core.join("."), stage: match[4] ?? null, sequence, prerelease: sequence !== null };
+}
+function compareCore(left, right) {
+  for (let index = 0; index < 3; index++) if (left[index] !== right[index]) return Math.sign(left[index] - right[index]);
+  return 0;
+}
+function compareReleaseVersions(left, right) {
+  const a = parseReleaseVersion(left), b = parseReleaseVersion(right);
+  const core = compareCore(a.core, b.core);
+  if (core) return core;
+  if (a.prerelease !== b.prerelease) return a.prerelease ? -1 : 1;
+  if (!a.prerelease) return 0;
+  return Math.sign(STAGES[a.stage] - STAGES[b.stage]) || Math.sign(a.sequence - b.sequence);
+}
+function renderReleaseVersion(family, version, { availability = "private", packageName } = {}) {
+  if (!Object.hasOwn(VERSION_PROPERTY, family)) throw new Error("Unknown SDK family");
+  if (!["private", "public"].includes(availability)) throw new Error("Explicit API availability must be private or public");
+  const parsed = parseReleaseVersion(version);
+  if (availability === "private" && !parsed.prerelease) throw new Error("Private API environments may publish prereleases only");
+  let packageVersion = parsed.canonical;
+  if (family === "python" && parsed.prerelease) packageVersion = `${parsed.base}${{ alpha: "a", beta: "b", rc: "rc" }[parsed.stage]}${parsed.sequence}`;
+  if (family === "ruby" && parsed.prerelease) packageVersion = `${parsed.base}.${parsed.stage}.${parsed.sequence}`;
+  const result = {
+    family,
+    canonicalVersion: version,
+    packageVersion,
+    gitTag: `v${version}`,
+    prerelease: parsed.prerelease,
+    availability,
+    generatorProperties: { [VERSION_PROPERTY[family]]: packageVersion },
+    publishable: false
+  };
+  if (family === "typescript") result.npmDistTag = parsed.prerelease ? "next" : "latest";
+  if (family === "go") {
+    if (typeof packageName !== "string" || !/^github\.com\/reacon-io\/reacon-go(?:\/v(?:[2-9]|[1-9]\d+))?$/.test(packageName)) throw new Error("Go requires the explicit company module identity");
+    const base = packageName.replace(/\/v\d+$/, "");
+    result.modulePath = parsed.core[0] >= 2 ? `${base}/v${parsed.core[0]}` : base;
+    result.requiresModulePathChange = result.modulePath !== packageName;
+    result.moduleVersion = `v${version}`;
+  }
+  if (family === "php") result.composerVersionSource = "git-tag";
+  return result;
+}
+var PATTERN, STAGES, VERSION_PROPERTY;
+var init_release_versions = __esm({
+  "scripts/public-api/lib/release-versions.mjs"() {
+    PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.([1-9]\d*))?$/;
+    STAGES = { alpha: 0, beta: 1, rc: 2 };
+    VERSION_PROPERTY = { typescript: "npmVersion", python: "packageVersion", go: "packageVersion", rust: "packageVersion", php: "artifactVersion", ruby: "gemVersion", java: "artifactVersion", kotlin: "artifactVersion", csharp: "packageVersion" };
+  }
+});
+
+// scripts/public-api/lib/central-deployment-state.mjs
+function fields(value, allowed) {
+  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some((key2) => !allowed.includes(key2))) throw new Error("Invalid Central journal fields");
+}
+function validateCentralDeployment(value, { family, version, identitySha256, attempts }) {
+  fields(value, [
+    "identitySha256",
+    "bundleManifestSha256",
+    "bundleSha256",
+    "deploymentName",
+    "uploadAttemptId",
+    "uploadStartedAt",
+    "absence",
+    "deploymentId",
+    "uploadEvidenceSha256",
+    "status",
+    "staged",
+    "publishAttempts"
+  ]);
+  const attempt = attempts.find((entry) => entry.attemptId === value.uploadAttemptId);
+  if (!["java", "kotlin"].includes(family) || value.identitySha256 !== identitySha256 || !hash(value.identitySha256) || !hash(value.bundleManifestSha256) || !hash(value.bundleSha256) || value.deploymentName !== centralDeploymentName(family, version, value.bundleSha256) || !attempt || !instant(value.uploadStartedAt) || Date.parse(value.uploadStartedAt) < Date.parse(attempt.startedAt) || !Array.isArray(value.publishAttempts)) throw new Error("Invalid Central upload binding");
+  fields(value.absence, ["evidenceSha256", "at"]);
+  if (!hash(value.absence.evidenceSha256) || !instant(value.absence.at) || Date.parse(value.uploadStartedAt) - Date.parse(value.absence.at) < 0 || Date.parse(value.uploadStartedAt) - Date.parse(value.absence.at) > 6e4) throw new Error("Central upload absence evidence is stale");
+  if (value.deploymentId !== void 0 && (!uuid(value.deploymentId) || !hash(value.uploadEvidenceSha256))) throw new Error("Invalid Central deployment receipt");
+  if (value.uploadEvidenceSha256 && !value.deploymentId) throw new Error("Orphan Central receipt");
+  if (value.status) {
+    fields(value.status, ["state", "evidenceSha256", "at"]);
+    if (!value.deploymentId || !states.includes(value.status.state) || !hash(value.status.evidenceSha256) || !instant(value.status.at) || Date.parse(value.status.at) < Date.parse(value.uploadStartedAt)) throw new Error("Invalid Central status evidence");
+  }
+  if (value.staged) {
+    fields(value.staged, ["evidenceSha256", "at"]);
+    if (!value.deploymentId || !hash(value.staged.evidenceSha256) || !instant(value.staged.at) || Date.parse(value.staged.at) < Date.parse(value.uploadStartedAt)) throw new Error("Invalid staged bundle evidence");
+  }
+  const seen = /* @__PURE__ */ new Set();
+  for (const publish of value.publishAttempts) {
+    fields(publish, ["attemptId", "at", "acknowledgementSha256"]);
+    const worker = attempts.find((entry) => entry.attemptId === publish.attemptId);
+    if (!value.deploymentId || !value.staged || !id2(publish.attemptId) || !worker || seen.has(publish.attemptId) || !instant(publish.at) || Date.parse(publish.at) < Date.parse(worker.startedAt) || Date.parse(publish.at) < Date.parse(value.uploadStartedAt) || publish.acknowledgementSha256 !== void 0 && !hash(publish.acknowledgementSha256)) throw new Error("Invalid Central publication intent");
+    seen.add(publish.attemptId);
+  }
+  return value;
+}
+var hash, id2, uuid, instant, states, centralDeploymentName;
+var init_central_deployment_state = __esm({
+  "scripts/public-api/lib/central-deployment-state.mjs"() {
+    hash = (value) => /^[a-f0-9]{64}$/.test(value ?? "");
+    id2 = (value) => /^[a-z0-9][a-z0-9-]{0,79}$/.test(value ?? "");
+    uuid = (value) => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(value ?? "");
+    instant = (value) => typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value) && Number.isFinite(Date.parse(value));
+    states = ["PENDING", "VALIDATING", "VALIDATED", "PUBLISHING", "PUBLISHED", "FAILED"];
+    centralDeploymentName = (family, version, bundleSha256) => `reacon-${family}-${version}-${bundleSha256}`;
+  }
+});
+
+// scripts/public-api/lib/release-state.mjs
+import { isDeepStrictEqual } from "node:util";
+function publicationUnitNames(family, units2) {
+  const names2 = ["java", "kotlin"].includes(family) && Object.hasOwn(units2 ?? {}, "maven") ? ["maven"] : PUBLICATION_UNITS[family];
+  if (!names2 || !units2 || JSON.stringify(Object.keys(units2).sort()) !== JSON.stringify([...names2].sort()))
+    throw Error("Invalid publication unit set (incomplete or conflicting)");
+  return names2;
+}
+function keys(value, allowed) {
+  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some((key2) => !allowed.includes(key2))) throw new Error("Unexpected release-state fields");
+}
+function emptyReleaseState() {
+  return { formatVersion: 1, sequence: 0, activeReleaseId: null, docsReleaseId: null, baselines: {}, versionOwners: {}, releases: {} };
+}
+function releasePhase(release) {
+  if (release.superseded) return "superseded";
+  if (release.docs) return "docs_promoted";
+  const packages = Object.values(release.packages);
+  if (packages.every(allInstalled)) return "install_verified";
+  if (packages.every(allPublished)) return "published";
+  const units2 = packages.filter((pkg) => pkg.mode === "changed").flatMap((pkg) => Object.values(pkg.units ?? {}));
+  if (units2.some((unit) => unit.state === "collision")) return "collision";
+  if (units2.some((unit) => unit.state === "published")) return "partially_published";
+  if (units2.some((unit) => ["publishing", "uncertain"].includes(unit.state))) return "publishing";
+  if (release.compatibility) return "deployment_verified";
+  if (packages.every((pkg) => pkg.mode === "unchanged" || pkg.testEvidenceSha256)) return "tested";
+  return "prepared";
+}
+function validatePackagePreviewState(preview) {
+  keys(preview, [
+    "sourceRevision",
+    "contractSha256",
+    "generationSha256",
+    "sourceSha256",
+    "artifactManifestSha256",
+    "testEvidenceSha256",
+    "candidateSha256",
+    "approvalSha256",
+    "evidenceSha256",
+    "expiresAt"
+  ]);
+  if (!/^[a-f0-9]{40}$/.test(preview.sourceRevision ?? "")) throw Error("Invalid preview source");
+  for (const name of [
+    "contractSha256",
+    "generationSha256",
+    "sourceSha256",
+    "artifactManifestSha256",
+    "testEvidenceSha256",
+    "candidateSha256",
+    "approvalSha256",
+    "evidenceSha256"
+  ]) hash2(preview[name]);
+  instant2(preview.expiresAt);
+}
+function publicationAuthorized(release, family, now, remainingMilliseconds = 0) {
+  const time = typeof now === "number" ? now : instant2(now);
+  if (!release || release.superseded || !Number.isFinite(time) || !Number.isSafeInteger(remainingMilliseconds) || remainingMilliseconds < 0) return false;
+  if (Date.parse(release.compatibility?.expiresAt) > time + remainingMilliseconds) return true;
+  const pkg = release.packages?.[family], proof = pkg?.preview;
+  return Boolean(release.availability === "private" && pkg?.mode === "changed" && proof && parseReleaseVersion(pkg.canonicalVersion).prerelease && proof.sourceRevision === release.sourceRevision && proof.contractSha256 === release.contractSha256 && proof.generationSha256 === release.generationSha256 && proof.sourceSha256 === pkg.sourceSha256 && proof.artifactManifestSha256 === pkg.artifactManifestSha256 && proof.testEvidenceSha256 === pkg.testEvidenceSha256 && Date.parse(proof.expiresAt) > time + remainingMilliseconds);
+}
+function validateReleaseState(state) {
+  keys(state, ["formatVersion", "sequence", "activeReleaseId", "docsReleaseId", "baselines", "versionOwners", "releases"]);
+  if (state.formatVersion !== 1 || !Number.isSafeInteger(state.sequence) || state.sequence < 0 || !state.baselines || !state.versionOwners || !state.releases) throw new Error("Invalid release state");
+  keys(state.baselines, FAMILIES2);
+  keys(state.releases, Object.keys(state.releases));
+  keys(state.versionOwners, Object.keys(state.versionOwners));
+  if (state.activeReleaseId !== null && !Object.hasOwn(state.releases, state.activeReleaseId)) throw new Error("Active release is missing");
+  if (state.docsReleaseId !== null && !state.releases[state.docsReleaseId]?.docs) throw new Error("Published docs release is missing");
+  const events = /* @__PURE__ */ new Set();
+  for (const [releaseId2, release] of Object.entries(state.releases)) {
+    id3(releaseId2);
+    keys(release, ["releaseId", "sourceRevision", "contractSha256", "generationSha256", "availability", "packages", "events", "compatibility", "docs", "superseded"]);
+    if (!/^[a-f0-9]{40}$/.test(release.sourceRevision) || !["private", "public"].includes(release.availability)) throw new Error("Invalid release source or availability");
+    hash2(release.contractSha256);
+    hash2(release.generationSha256);
+    if (release.releaseId !== releaseId2 || JSON.stringify(Object.keys(release.packages).sort()) !== JSON.stringify([...FAMILIES2].sort())) throw new Error("Release state must include every SDK family");
+    if (!Array.isArray(release.events) || !release.events.length || !release.docs && !release.superseded && state.activeReleaseId !== releaseId2 || (release.docs || release.superseded) && state.activeReleaseId === releaseId2 || release.docs && release.superseded) throw new Error("Invalid release lifecycle");
+    let lastSequence = 0, lastTime = 0;
+    for (const event of release.events) {
+      keys(event, ["sequence", "action", "at"]);
+      const time = instant2(event.at);
+      if (!Number.isSafeInteger(event.sequence) || event.sequence <= lastSequence || event.sequence > state.sequence || events.has(event.sequence) || time < lastTime || !["versions_reserved", "candidate_tested", "compatibility_verified", "package_preview_authorized", "registry_observed", "publication_started", "previous_attempt_stopped", "public_install_verified", "docs_promoted", "release_superseded", "central_deployment_updated", "central_publication_resumed"].includes(event.action)) throw new Error("Invalid release event history");
+      events.add(event.sequence);
+      lastSequence = event.sequence;
+      lastTime = time;
+    }
+    if (release.compatibility) {
+      keys(release.compatibility, ["evidenceSha256", "expiresAt", "trigger"]);
+      hash2(release.compatibility.evidenceSha256);
+      instant2(release.compatibility.expiresAt);
+      if (!["deployment", "sdk-only"].includes(release.compatibility.trigger)) throw new Error("Invalid compatibility trigger");
+    }
+    for (const [family, pkg] of Object.entries(release.packages)) {
+      keys(pkg, ["mode", "canonicalVersion", "packageVersion", "previousVersion", "impact", "migrationDocumentSha256", "artifactManifestSha256", "sourceSha256", "testEvidenceSha256", "units", "installEvidenceSha256", "releaseId", "preview"]);
+      if (!["changed", "unchanged"].includes(pkg.mode)) throw new Error("Invalid SDK package mode");
+      const rendered = renderReleaseVersion(family, pkg.canonicalVersion, { availability: release.availability, packageName: family === "go" ? "github.com/reacon-io/reacon-go" : void 0 });
+      if (pkg.packageVersion !== rendered.packageVersion) throw new Error("Invalid native package version");
+      if (pkg.mode === "changed" && state.versionOwners[`${family}@${pkg.canonicalVersion}`] !== releaseId2) throw new Error("SDK reservation ownership mismatch");
+      if (Boolean(pkg.units) !== Boolean(pkg.testEvidenceSha256)) throw new Error("Candidate test evidence and units must be bound together");
+      if (pkg.preview) {
+        validatePackagePreviewState(pkg.preview);
+        if (!parseReleaseVersion(pkg.canonicalVersion).prerelease || !pkg.units || pkg.preview.sourceSha256 !== pkg.sourceSha256 || pkg.preview.artifactManifestSha256 !== pkg.artifactManifestSha256 || pkg.preview.testEvidenceSha256 !== pkg.testEvidenceSha256 || pkg.mode === "changed" && (release.availability !== "private" || pkg.preview.sourceRevision !== release.sourceRevision || pkg.preview.contractSha256 !== release.contractSha256 || pkg.preview.generationSha256 !== release.generationSha256))
+          throw Error("Preview state differs from its qualified package");
+      }
+      if (pkg.units) {
+        hash2(pkg.artifactManifestSha256);
+        hash2(pkg.sourceSha256);
+        hash2(pkg.testEvidenceSha256);
+        publicationUnitNames(family, pkg.units);
+        for (const unit of Object.values(pkg.units)) {
+          keys(unit, ["identitySha256", "state", "attempts", "observation", "centralDeployment"]);
+          hash2(unit.identitySha256);
+          if (!["ready", "absent", "publishing", "uncertain", "published", "collision"].includes(unit.state) || !Array.isArray(unit.attempts)) throw new Error("Invalid publication unit state");
+          for (const attempt of unit.attempts) {
+            keys(attempt, ["attemptId", "runId", "startedAt", "stoppedEvidenceSha256"]);
+            id3(attempt.attemptId);
+            id3(attempt.runId);
+            instant2(attempt.startedAt);
+            if (attempt.stoppedEvidenceSha256) hash2(attempt.stoppedEvidenceSha256);
+          }
+          if (unit.centralDeployment) validateCentralDeployment(unit.centralDeployment, {
+            family,
+            version: pkg.packageVersion,
+            identitySha256: unit.identitySha256,
+            attempts: unit.attempts
+          });
+          if (unit.observation) {
+            keys(unit.observation, ["status", "evidenceSha256", "at", "identitySha256"]);
+            hash2(unit.observation.evidenceSha256);
+            instant2(unit.observation.at);
+            if (!["found", "absent", "unknown"].includes(unit.observation.status)) throw new Error("Invalid registry observation state");
+            if (unit.observation.status === "found") hash2(unit.observation.identitySha256);
+          }
+          if (unit.state === "published" && (unit.observation?.status !== "found" || unit.observation.identitySha256 !== unit.identitySha256)) throw new Error("Published unit lacks matching registry evidence");
+          if (unit.state === "collision" && (unit.observation?.status !== "found" || unit.observation.identitySha256 === unit.identitySha256)) throw new Error("Collision lacks mismatching registry evidence");
+          if (unit.state === "publishing" && (!unit.attempts.length || unit.attempts.at(-1).stoppedEvidenceSha256)) throw new Error("Publishing unit lacks an active attempt");
+          if (unit.state === "absent" && (unit.observation?.status !== "absent" || unit.attempts.length && !unit.attempts.at(-1).stoppedEvidenceSha256)) throw new Error("Unsafe retry state");
+        }
+      }
+      if (pkg.installEvidenceSha256) {
+        hash2(pkg.installEvidenceSha256);
+        if (!allPublished(pkg)) throw new Error("Install evidence precedes publication");
+      }
+      if (pkg.mode === "unchanged") {
+        const owner = state.releases[pkg.releaseId], original = owner?.packages[family];
+        if (!owner || !(owner.docs || owner.superseded) || original?.mode !== "changed" || owner.events[0].sequence >= release.events[0].sequence || !allInstalled(original) || !isDeepStrictEqual(pkg, { ...original, mode: "unchanged", releaseId: owner.releaseId })) {
+          throw new Error("Unchanged package must match an installed published baseline");
+        }
+      }
+    }
+    if (release.docs) {
+      keys(release.docs, ["artifactSha256", "evidenceSha256", "at"]);
+      hash2(release.docs.artifactSha256);
+      hash2(release.docs.evidenceSha256);
+      instant2(release.docs.at);
+      if (!release.compatibility || !Object.values(release.packages).every(allInstalled)) throw new Error("Docs advanced before SDK qualification");
+    }
+    if (release.superseded) {
+      keys(release.superseded, ["reason", "decisionEvidenceSha256", "at"]);
+      hash2(release.superseded.decisionEvidenceSha256);
+      instant2(release.superseded.at);
+      if (!["version-collision", "withdraw-candidate", "corrective-release"].includes(release.superseded.reason)) throw new Error("Invalid supersession reason");
+    }
+  }
+  if (events.size !== state.sequence) throw new Error("Release state event sequence has gaps");
+  for (const [version, releaseId2] of Object.entries(state.versionOwners)) {
+    const [family, canonicalVersion] = version.split("@");
+    const pkg = state.releases[releaseId2]?.packages[family];
+    if (!pkg || pkg.mode !== "changed" || pkg.canonicalVersion !== canonicalVersion || version !== `${family}@${canonicalVersion}`) throw new Error("Orphan SDK reservation");
+  }
+  for (const [family, baseline] of Object.entries(state.baselines)) {
+    const { releaseId: releaseId2, ...pkg } = baseline;
+    if (!allPublished(pkg) || !isDeepStrictEqual(pkg, state.releases[releaseId2]?.packages[family])) throw new Error("Published baseline does not match its release");
+  }
+  for (const family of FAMILIES2) {
+    const published = Object.values(state.releases).filter((release) => release.packages[family].mode === "changed" && allPublished(release.packages[family])).sort((a, b) => compareReleaseVersions(a.packages[family].canonicalVersion, b.packages[family].canonicalVersion));
+    if (published.length && state.baselines[family]?.releaseId !== published.at(-1).releaseId) throw new Error("Latest successful publication baseline was lost");
+  }
+  return state;
+}
+var FAMILIES2, PUBLICATION_UNITS, hash2, id3, instant2, allPublished, allInstalled;
+var init_release_state = __esm({
+  "scripts/public-api/lib/release-state.mjs"() {
+    init_release_versions();
+    init_central_deployment_state();
+    FAMILIES2 = ["typescript", "python", "go", "rust", "php", "ruby", "java", "kotlin", "csharp"];
+    PUBLICATION_UNITS = {
+      typescript: ["npm"],
+      python: ["wheel", "sdist"],
+      go: ["tag"],
+      rust: ["crate"],
+      php: ["tag", "packagist"],
+      ruby: ["gem"],
+      java: ["central"],
+      kotlin: ["central"],
+      csharp: ["nuget"]
+    };
+    hash2 = (value) => {
+      if (!/^[a-f0-9]{64}$/.test(value ?? "")) throw new Error("Checksummed evidence is required");
+      return value;
+    };
+    id3 = (value) => {
+      if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(value ?? "")) throw new Error("Invalid release/run identity");
+      return value;
+    };
+    instant2 = (value) => {
+      if (typeof value !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value) || !Number.isFinite(Date.parse(value))) throw new Error("Invalid event time");
+      return Date.parse(value);
+    };
+    allPublished = (pkg) => pkg.mode === "unchanged" || Object.values(pkg.units ?? {}).length > 0 && Object.values(pkg.units).every((unit) => unit.state === "published");
+    allInstalled = (pkg) => Boolean(pkg.installEvidenceSha256) && allPublished(pkg);
+  }
+});
+
 // scripts/public-api/lib/build-concurrency.mjs
 function serialQueue() {
   let tail = Promise.resolve();
@@ -205,322 +534,7 @@ function canonical(value) {
 
 // scripts/public-api/lib/git-release-state.mjs
 init_generator();
-
-// scripts/public-api/lib/release-versions.mjs
-var PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.([1-9]\d*))?$/;
-var STAGES = { alpha: 0, beta: 1, rc: 2 };
-var VERSION_PROPERTY = { typescript: "npmVersion", python: "packageVersion", go: "packageVersion", rust: "packageVersion", php: "artifactVersion", ruby: "gemVersion", java: "artifactVersion", kotlin: "artifactVersion", csharp: "packageVersion" };
-function parseReleaseVersion(version) {
-  if (typeof version !== "string" || version.length > 64) throw new Error("Invalid canonical release version");
-  const match = PATTERN.exec(version);
-  if (!match) throw new Error("Use X.Y.Z or X.Y.Z-(alpha|beta|rc).N with N >= 1");
-  const core = match.slice(1, 4).map(Number);
-  const sequence = match[5] === void 0 ? null : Number(match[5]);
-  if (core.some((number) => !Number.isSafeInteger(number) || number > 65534) || sequence !== null && (!Number.isSafeInteger(sequence) || sequence > 2147483647)) throw new Error("Release version exceeds the cross-language numeric limits");
-  return { canonical: version, core, base: core.join("."), stage: match[4] ?? null, sequence, prerelease: sequence !== null };
-}
-function compareCore(left, right) {
-  for (let index = 0; index < 3; index++) if (left[index] !== right[index]) return Math.sign(left[index] - right[index]);
-  return 0;
-}
-function compareReleaseVersions(left, right) {
-  const a = parseReleaseVersion(left), b = parseReleaseVersion(right);
-  const core = compareCore(a.core, b.core);
-  if (core) return core;
-  if (a.prerelease !== b.prerelease) return a.prerelease ? -1 : 1;
-  if (!a.prerelease) return 0;
-  return Math.sign(STAGES[a.stage] - STAGES[b.stage]) || Math.sign(a.sequence - b.sequence);
-}
-function renderReleaseVersion(family, version, { availability = "private", packageName } = {}) {
-  if (!Object.hasOwn(VERSION_PROPERTY, family)) throw new Error("Unknown SDK family");
-  if (!["private", "public"].includes(availability)) throw new Error("Explicit API availability must be private or public");
-  const parsed = parseReleaseVersion(version);
-  if (availability === "private" && !parsed.prerelease) throw new Error("Private API environments may publish prereleases only");
-  let packageVersion = parsed.canonical;
-  if (family === "python" && parsed.prerelease) packageVersion = `${parsed.base}${{ alpha: "a", beta: "b", rc: "rc" }[parsed.stage]}${parsed.sequence}`;
-  if (family === "ruby" && parsed.prerelease) packageVersion = `${parsed.base}.${parsed.stage}.${parsed.sequence}`;
-  const result = {
-    family,
-    canonicalVersion: version,
-    packageVersion,
-    gitTag: `v${version}`,
-    prerelease: parsed.prerelease,
-    availability,
-    generatorProperties: { [VERSION_PROPERTY[family]]: packageVersion },
-    publishable: false
-  };
-  if (family === "typescript") result.npmDistTag = parsed.prerelease ? "next" : "latest";
-  if (family === "go") {
-    if (typeof packageName !== "string" || !/^github\.com\/reacon-io\/reacon-go(?:\/v(?:[2-9]|[1-9]\d+))?$/.test(packageName)) throw new Error("Go requires the explicit company module identity");
-    const base = packageName.replace(/\/v\d+$/, "");
-    result.modulePath = parsed.core[0] >= 2 ? `${base}/v${parsed.core[0]}` : base;
-    result.requiresModulePathChange = result.modulePath !== packageName;
-    result.moduleVersion = `v${version}`;
-  }
-  if (family === "php") result.composerVersionSource = "git-tag";
-  return result;
-}
-
-// scripts/public-api/lib/release-state.mjs
-import { isDeepStrictEqual } from "node:util";
-
-// scripts/public-api/lib/central-deployment-state.mjs
-var hash = (value) => /^[a-f0-9]{64}$/.test(value ?? "");
-var id2 = (value) => /^[a-z0-9][a-z0-9-]{0,79}$/.test(value ?? "");
-var uuid = (value) => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(value ?? "");
-var instant = (value) => typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value) && Number.isFinite(Date.parse(value));
-var states = ["PENDING", "VALIDATING", "VALIDATED", "PUBLISHING", "PUBLISHED", "FAILED"];
-function fields(value, allowed) {
-  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some((key2) => !allowed.includes(key2))) throw new Error("Invalid Central journal fields");
-}
-var centralDeploymentName = (family, version, bundleSha256) => `reacon-${family}-${version}-${bundleSha256}`;
-function validateCentralDeployment(value, { family, version, identitySha256, attempts }) {
-  fields(value, [
-    "identitySha256",
-    "bundleManifestSha256",
-    "bundleSha256",
-    "deploymentName",
-    "uploadAttemptId",
-    "uploadStartedAt",
-    "absence",
-    "deploymentId",
-    "uploadEvidenceSha256",
-    "status",
-    "staged",
-    "publishAttempts"
-  ]);
-  const attempt = attempts.find((entry) => entry.attemptId === value.uploadAttemptId);
-  if (!["java", "kotlin"].includes(family) || value.identitySha256 !== identitySha256 || !hash(value.identitySha256) || !hash(value.bundleManifestSha256) || !hash(value.bundleSha256) || value.deploymentName !== centralDeploymentName(family, version, value.bundleSha256) || !attempt || !instant(value.uploadStartedAt) || Date.parse(value.uploadStartedAt) < Date.parse(attempt.startedAt) || !Array.isArray(value.publishAttempts)) throw new Error("Invalid Central upload binding");
-  fields(value.absence, ["evidenceSha256", "at"]);
-  if (!hash(value.absence.evidenceSha256) || !instant(value.absence.at) || Date.parse(value.uploadStartedAt) - Date.parse(value.absence.at) < 0 || Date.parse(value.uploadStartedAt) - Date.parse(value.absence.at) > 6e4) throw new Error("Central upload absence evidence is stale");
-  if (value.deploymentId !== void 0 && (!uuid(value.deploymentId) || !hash(value.uploadEvidenceSha256))) throw new Error("Invalid Central deployment receipt");
-  if (value.uploadEvidenceSha256 && !value.deploymentId) throw new Error("Orphan Central receipt");
-  if (value.status) {
-    fields(value.status, ["state", "evidenceSha256", "at"]);
-    if (!value.deploymentId || !states.includes(value.status.state) || !hash(value.status.evidenceSha256) || !instant(value.status.at) || Date.parse(value.status.at) < Date.parse(value.uploadStartedAt)) throw new Error("Invalid Central status evidence");
-  }
-  if (value.staged) {
-    fields(value.staged, ["evidenceSha256", "at"]);
-    if (!value.deploymentId || !hash(value.staged.evidenceSha256) || !instant(value.staged.at) || Date.parse(value.staged.at) < Date.parse(value.uploadStartedAt)) throw new Error("Invalid staged bundle evidence");
-  }
-  const seen = /* @__PURE__ */ new Set();
-  for (const publish of value.publishAttempts) {
-    fields(publish, ["attemptId", "at", "acknowledgementSha256"]);
-    const worker = attempts.find((entry) => entry.attemptId === publish.attemptId);
-    if (!value.deploymentId || !value.staged || !id2(publish.attemptId) || !worker || seen.has(publish.attemptId) || !instant(publish.at) || Date.parse(publish.at) < Date.parse(worker.startedAt) || Date.parse(publish.at) < Date.parse(value.uploadStartedAt) || publish.acknowledgementSha256 !== void 0 && !hash(publish.acknowledgementSha256)) throw new Error("Invalid Central publication intent");
-    seen.add(publish.attemptId);
-  }
-  return value;
-}
-
-// scripts/public-api/lib/release-state.mjs
-var FAMILIES2 = ["typescript", "python", "go", "rust", "php", "ruby", "java", "kotlin", "csharp"];
-var PUBLICATION_UNITS = {
-  typescript: ["npm"],
-  python: ["wheel", "sdist"],
-  go: ["tag"],
-  rust: ["crate"],
-  php: ["tag", "packagist"],
-  ruby: ["gem"],
-  java: ["central"],
-  kotlin: ["central"],
-  csharp: ["nuget"]
-};
-function publicationUnitNames(family, units2) {
-  const names2 = ["java", "kotlin"].includes(family) && Object.hasOwn(units2 ?? {}, "maven") ? ["maven"] : PUBLICATION_UNITS[family];
-  if (!names2 || !units2 || JSON.stringify(Object.keys(units2).sort()) !== JSON.stringify([...names2].sort()))
-    throw Error("Invalid publication unit set (incomplete or conflicting)");
-  return names2;
-}
-var hash2 = (value) => {
-  if (!/^[a-f0-9]{64}$/.test(value ?? "")) throw new Error("Checksummed evidence is required");
-  return value;
-};
-var id3 = (value) => {
-  if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(value ?? "")) throw new Error("Invalid release/run identity");
-  return value;
-};
-var instant2 = (value) => {
-  if (typeof value !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value) || !Number.isFinite(Date.parse(value))) throw new Error("Invalid event time");
-  return Date.parse(value);
-};
-function keys(value, allowed) {
-  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some((key2) => !allowed.includes(key2))) throw new Error("Unexpected release-state fields");
-}
-function emptyReleaseState() {
-  return { formatVersion: 1, sequence: 0, activeReleaseId: null, docsReleaseId: null, baselines: {}, versionOwners: {}, releases: {} };
-}
-var allPublished = (pkg) => pkg.mode === "unchanged" || Object.values(pkg.units ?? {}).length > 0 && Object.values(pkg.units).every((unit) => unit.state === "published");
-var allInstalled = (pkg) => Boolean(pkg.installEvidenceSha256) && allPublished(pkg);
-function releasePhase(release) {
-  if (release.superseded) return "superseded";
-  if (release.docs) return "docs_promoted";
-  const packages = Object.values(release.packages);
-  if (packages.every(allInstalled)) return "install_verified";
-  if (packages.every(allPublished)) return "published";
-  const units2 = packages.filter((pkg) => pkg.mode === "changed").flatMap((pkg) => Object.values(pkg.units ?? {}));
-  if (units2.some((unit) => unit.state === "collision")) return "collision";
-  if (units2.some((unit) => unit.state === "published")) return "partially_published";
-  if (units2.some((unit) => ["publishing", "uncertain"].includes(unit.state))) return "publishing";
-  if (release.compatibility) return "deployment_verified";
-  if (packages.every((pkg) => pkg.mode === "unchanged" || pkg.testEvidenceSha256)) return "tested";
-  return "prepared";
-}
-function validatePackagePreviewState(preview) {
-  keys(preview, [
-    "sourceRevision",
-    "contractSha256",
-    "generationSha256",
-    "sourceSha256",
-    "artifactManifestSha256",
-    "testEvidenceSha256",
-    "candidateSha256",
-    "approvalSha256",
-    "evidenceSha256",
-    "expiresAt"
-  ]);
-  if (!/^[a-f0-9]{40}$/.test(preview.sourceRevision ?? "")) throw Error("Invalid preview source");
-  for (const name of [
-    "contractSha256",
-    "generationSha256",
-    "sourceSha256",
-    "artifactManifestSha256",
-    "testEvidenceSha256",
-    "candidateSha256",
-    "approvalSha256",
-    "evidenceSha256"
-  ]) hash2(preview[name]);
-  instant2(preview.expiresAt);
-}
-function publicationAuthorized(release, family, now, remainingMilliseconds = 0) {
-  const time = typeof now === "number" ? now : instant2(now);
-  if (!release || release.superseded || !Number.isFinite(time) || !Number.isSafeInteger(remainingMilliseconds) || remainingMilliseconds < 0) return false;
-  if (Date.parse(release.compatibility?.expiresAt) > time + remainingMilliseconds) return true;
-  const pkg = release.packages?.[family], proof = pkg?.preview;
-  return Boolean(release.availability === "private" && pkg?.mode === "changed" && proof && parseReleaseVersion(pkg.canonicalVersion).prerelease && proof.sourceRevision === release.sourceRevision && proof.contractSha256 === release.contractSha256 && proof.generationSha256 === release.generationSha256 && proof.sourceSha256 === pkg.sourceSha256 && proof.artifactManifestSha256 === pkg.artifactManifestSha256 && proof.testEvidenceSha256 === pkg.testEvidenceSha256 && Date.parse(proof.expiresAt) > time + remainingMilliseconds);
-}
-function validateReleaseState(state) {
-  keys(state, ["formatVersion", "sequence", "activeReleaseId", "docsReleaseId", "baselines", "versionOwners", "releases"]);
-  if (state.formatVersion !== 1 || !Number.isSafeInteger(state.sequence) || state.sequence < 0 || !state.baselines || !state.versionOwners || !state.releases) throw new Error("Invalid release state");
-  keys(state.baselines, FAMILIES2);
-  keys(state.releases, Object.keys(state.releases));
-  keys(state.versionOwners, Object.keys(state.versionOwners));
-  if (state.activeReleaseId !== null && !Object.hasOwn(state.releases, state.activeReleaseId)) throw new Error("Active release is missing");
-  if (state.docsReleaseId !== null && !state.releases[state.docsReleaseId]?.docs) throw new Error("Published docs release is missing");
-  const events = /* @__PURE__ */ new Set();
-  for (const [releaseId2, release] of Object.entries(state.releases)) {
-    id3(releaseId2);
-    keys(release, ["releaseId", "sourceRevision", "contractSha256", "generationSha256", "availability", "packages", "events", "compatibility", "docs", "superseded"]);
-    if (!/^[a-f0-9]{40}$/.test(release.sourceRevision) || !["private", "public"].includes(release.availability)) throw new Error("Invalid release source or availability");
-    hash2(release.contractSha256);
-    hash2(release.generationSha256);
-    if (release.releaseId !== releaseId2 || JSON.stringify(Object.keys(release.packages).sort()) !== JSON.stringify([...FAMILIES2].sort())) throw new Error("Release state must include every SDK family");
-    if (!Array.isArray(release.events) || !release.events.length || !release.docs && !release.superseded && state.activeReleaseId !== releaseId2 || (release.docs || release.superseded) && state.activeReleaseId === releaseId2 || release.docs && release.superseded) throw new Error("Invalid release lifecycle");
-    let lastSequence = 0, lastTime = 0;
-    for (const event of release.events) {
-      keys(event, ["sequence", "action", "at"]);
-      const time = instant2(event.at);
-      if (!Number.isSafeInteger(event.sequence) || event.sequence <= lastSequence || event.sequence > state.sequence || events.has(event.sequence) || time < lastTime || !["versions_reserved", "candidate_tested", "compatibility_verified", "package_preview_authorized", "registry_observed", "publication_started", "previous_attempt_stopped", "public_install_verified", "docs_promoted", "release_superseded", "central_deployment_updated", "central_publication_resumed"].includes(event.action)) throw new Error("Invalid release event history");
-      events.add(event.sequence);
-      lastSequence = event.sequence;
-      lastTime = time;
-    }
-    if (release.compatibility) {
-      keys(release.compatibility, ["evidenceSha256", "expiresAt", "trigger"]);
-      hash2(release.compatibility.evidenceSha256);
-      instant2(release.compatibility.expiresAt);
-      if (!["deployment", "sdk-only"].includes(release.compatibility.trigger)) throw new Error("Invalid compatibility trigger");
-    }
-    for (const [family, pkg] of Object.entries(release.packages)) {
-      keys(pkg, ["mode", "canonicalVersion", "packageVersion", "previousVersion", "impact", "migrationDocumentSha256", "artifactManifestSha256", "sourceSha256", "testEvidenceSha256", "units", "installEvidenceSha256", "releaseId", "preview"]);
-      if (!["changed", "unchanged"].includes(pkg.mode)) throw new Error("Invalid SDK package mode");
-      const rendered = renderReleaseVersion(family, pkg.canonicalVersion, { availability: release.availability, packageName: family === "go" ? "github.com/reacon-io/reacon-go" : void 0 });
-      if (pkg.packageVersion !== rendered.packageVersion) throw new Error("Invalid native package version");
-      if (pkg.mode === "changed" && state.versionOwners[`${family}@${pkg.canonicalVersion}`] !== releaseId2) throw new Error("SDK reservation ownership mismatch");
-      if (Boolean(pkg.units) !== Boolean(pkg.testEvidenceSha256)) throw new Error("Candidate test evidence and units must be bound together");
-      if (pkg.preview) {
-        validatePackagePreviewState(pkg.preview);
-        if (!parseReleaseVersion(pkg.canonicalVersion).prerelease || !pkg.units || pkg.preview.sourceSha256 !== pkg.sourceSha256 || pkg.preview.artifactManifestSha256 !== pkg.artifactManifestSha256 || pkg.preview.testEvidenceSha256 !== pkg.testEvidenceSha256 || pkg.mode === "changed" && (release.availability !== "private" || pkg.preview.sourceRevision !== release.sourceRevision || pkg.preview.contractSha256 !== release.contractSha256 || pkg.preview.generationSha256 !== release.generationSha256))
-          throw Error("Preview state differs from its qualified package");
-      }
-      if (pkg.units) {
-        hash2(pkg.artifactManifestSha256);
-        hash2(pkg.sourceSha256);
-        hash2(pkg.testEvidenceSha256);
-        publicationUnitNames(family, pkg.units);
-        for (const unit of Object.values(pkg.units)) {
-          keys(unit, ["identitySha256", "state", "attempts", "observation", "centralDeployment"]);
-          hash2(unit.identitySha256);
-          if (!["ready", "absent", "publishing", "uncertain", "published", "collision"].includes(unit.state) || !Array.isArray(unit.attempts)) throw new Error("Invalid publication unit state");
-          for (const attempt of unit.attempts) {
-            keys(attempt, ["attemptId", "runId", "startedAt", "stoppedEvidenceSha256"]);
-            id3(attempt.attemptId);
-            id3(attempt.runId);
-            instant2(attempt.startedAt);
-            if (attempt.stoppedEvidenceSha256) hash2(attempt.stoppedEvidenceSha256);
-          }
-          if (unit.centralDeployment) validateCentralDeployment(unit.centralDeployment, {
-            family,
-            version: pkg.packageVersion,
-            identitySha256: unit.identitySha256,
-            attempts: unit.attempts
-          });
-          if (unit.observation) {
-            keys(unit.observation, ["status", "evidenceSha256", "at", "identitySha256"]);
-            hash2(unit.observation.evidenceSha256);
-            instant2(unit.observation.at);
-            if (!["found", "absent", "unknown"].includes(unit.observation.status)) throw new Error("Invalid registry observation state");
-            if (unit.observation.status === "found") hash2(unit.observation.identitySha256);
-          }
-          if (unit.state === "published" && (unit.observation?.status !== "found" || unit.observation.identitySha256 !== unit.identitySha256)) throw new Error("Published unit lacks matching registry evidence");
-          if (unit.state === "collision" && (unit.observation?.status !== "found" || unit.observation.identitySha256 === unit.identitySha256)) throw new Error("Collision lacks mismatching registry evidence");
-          if (unit.state === "publishing" && (!unit.attempts.length || unit.attempts.at(-1).stoppedEvidenceSha256)) throw new Error("Publishing unit lacks an active attempt");
-          if (unit.state === "absent" && (unit.observation?.status !== "absent" || unit.attempts.length && !unit.attempts.at(-1).stoppedEvidenceSha256)) throw new Error("Unsafe retry state");
-        }
-      }
-      if (pkg.installEvidenceSha256) {
-        hash2(pkg.installEvidenceSha256);
-        if (!allPublished(pkg)) throw new Error("Install evidence precedes publication");
-      }
-      if (pkg.mode === "unchanged") {
-        const owner = state.releases[pkg.releaseId], original = owner?.packages[family];
-        if (!owner || !(owner.docs || owner.superseded) || original?.mode !== "changed" || owner.events[0].sequence >= release.events[0].sequence || !allInstalled(original) || !isDeepStrictEqual(pkg, { ...original, mode: "unchanged", releaseId: owner.releaseId })) {
-          throw new Error("Unchanged package must match an installed published baseline");
-        }
-      }
-    }
-    if (release.docs) {
-      keys(release.docs, ["artifactSha256", "evidenceSha256", "at"]);
-      hash2(release.docs.artifactSha256);
-      hash2(release.docs.evidenceSha256);
-      instant2(release.docs.at);
-      if (!release.compatibility || !Object.values(release.packages).every(allInstalled)) throw new Error("Docs advanced before SDK qualification");
-    }
-    if (release.superseded) {
-      keys(release.superseded, ["reason", "decisionEvidenceSha256", "at"]);
-      hash2(release.superseded.decisionEvidenceSha256);
-      instant2(release.superseded.at);
-      if (!["version-collision", "withdraw-candidate", "corrective-release"].includes(release.superseded.reason)) throw new Error("Invalid supersession reason");
-    }
-  }
-  if (events.size !== state.sequence) throw new Error("Release state event sequence has gaps");
-  for (const [version, releaseId2] of Object.entries(state.versionOwners)) {
-    const [family, canonicalVersion] = version.split("@");
-    const pkg = state.releases[releaseId2]?.packages[family];
-    if (!pkg || pkg.mode !== "changed" || pkg.canonicalVersion !== canonicalVersion || version !== `${family}@${canonicalVersion}`) throw new Error("Orphan SDK reservation");
-  }
-  for (const [family, baseline] of Object.entries(state.baselines)) {
-    const { releaseId: releaseId2, ...pkg } = baseline;
-    if (!allPublished(pkg) || !isDeepStrictEqual(pkg, state.releases[releaseId2]?.packages[family])) throw new Error("Published baseline does not match its release");
-  }
-  for (const family of FAMILIES2) {
-    const published = Object.values(state.releases).filter((release) => release.packages[family].mode === "changed" && allPublished(release.packages[family])).sort((a, b) => compareReleaseVersions(a.packages[family].canonicalVersion, b.packages[family].canonicalVersion));
-    if (published.length && state.baselines[family]?.releaseId !== published.at(-1).releaseId) throw new Error("Latest successful publication baseline was lost");
-  }
-  return state;
-}
-
-// scripts/public-api/lib/git-release-state.mjs
+init_release_state();
 var REF = "refs/heads/main";
 var TRACKING = "refs/remotes/release/main";
 var FILE = "release-state.json";
@@ -863,6 +877,7 @@ import { setTimeout as delay2 } from "node:timers/promises";
 import { AsyncLocalStorage } from "node:async_hooks";
 
 // scripts/public-api/lib/disjoint-release-state.mjs
+init_release_state();
 import { isDeepStrictEqual as equal } from "node:util";
 function rebaseFamilyEvent(base, proposed, current) {
   [base, proposed, current].forEach(validateReleaseState);
@@ -1921,8 +1936,10 @@ function filePublicationTarget(family) {
 
 // scripts/public-api/lib/file-publication-worker.mjs
 init_generator();
+init_release_state();
 
 // scripts/public-api/lib/nuget-registry.mjs
+init_release_state();
 import { createHash as createHash5 } from "node:crypto";
 init_generator();
 
@@ -1948,7 +1965,11 @@ function validateArtifactNames(family, packageVersion, names2) {
 
 // scripts/public-api/lib/package-artifacts.mjs
 init_generator();
+init_release_versions();
 var MAX_BYTES2 = 256 * 1024 * 1024;
+
+// scripts/public-api/lib/nuget-registry.mjs
+init_release_versions();
 
 // scripts/public-api/lib/nuget-native.mjs
 import { mkdtemp as mkdtemp3, readFile, writeFile as writeFile2, rm as rm4 } from "node:fs/promises";
@@ -2229,8 +2250,10 @@ async function nugetRegistry({
 }
 
 // scripts/public-api/lib/file-registry.mjs
+init_release_state();
 import { createHash as createHash6 } from "node:crypto";
 init_generator();
+init_release_versions();
 var MAX_FILE = 256 * 1024 * 1024;
 var jsonBytes2 = (value) => Buffer.from(JSON.stringify(canonical(value), null, 2) + "\n");
 var names = { typescript: "@reacon-io/sdk", python: "reacon-sdk", ruby: "reacon-sdk", rust: "reacon-sdk" };
