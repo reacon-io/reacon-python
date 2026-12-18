@@ -24,14 +24,14 @@ def cursor_pages(fetch, query, *, max_pages=100, max_items=10000, paid=False, al
             raise ValueError("Use the one-page method for offset pagination")
         if paid and query.get("only_if_free") != "true" and allow_paid_requests is not True:
             raise ValueError("Set only_if_free='true' or acknowledge allow_paid_requests=True")
-        for name in ("limit", "x_lr_limit"):
+        for name in ("limit", "x_reacon_limit"):
             value = query.get(name)
             if value is not None and (isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 500):
                 raise ValueError("Page size must be an integer from 1 to 500")
-        size = min(query.get("limit") or 100, query.get("x_lr_limit") or 500)
+        size = min(query.get("limit") or 100, query.get("x_reacon_limit") or 500)
         if isinstance(size, bool) or not isinstance(size, int) or not 1 <= size <= 500:
             raise ValueError("Page size must be an integer from 1 to 500")
-        cursor = query.get("x_lr_cursor") if query.get("x_lr_cursor") is not None else query.get("cursor")
+        cursor = query.get("x_reacon_cursor") if query.get("x_reacon_cursor") is not None else query.get("cursor")
         seen = set() if cursor is None else {cursor}
         count = 0
         for index in range(max_pages):
@@ -39,8 +39,8 @@ def cursor_pages(fetch, query, *, max_pages=100, max_items=10000, paid=False, al
                 return
             limit = min(size, max_items - count)
             request = {**query, "limit": limit, "_retry": False}
-            if query.get("x_lr_limit") is not None:
-                request["x_lr_limit"] = limit
+            if query.get("x_reacon_limit") is not None:
+                request["x_reacon_limit"] = limit
             page = await fetch(**request)
             if not isinstance(page.results, list) or len(page.results) > limit:
                 raise ReaconPaginationError("Pagination response exceeds requested item bound")
@@ -55,8 +55,8 @@ def cursor_pages(fetch, query, *, max_pages=100, max_items=10000, paid=False, al
                 raise ReaconPaginationError("Repeated pagination cursor")
             seen.add(next_cursor)
             query["cursor"] = next_cursor
-            if query.get("x_lr_cursor") is not None:
-                query["x_lr_cursor"] = next_cursor
+            if query.get("x_reacon_cursor") is not None:
+                query["x_reacon_cursor"] = next_cursor
     return iterate()
 
 
@@ -102,12 +102,12 @@ class EmailsClient(EmailsApi):
         pool = self.api_client.rest_client.pool_manager
         headers = {k.lower(): v for source in [getattr(pool, "headers", {}), self.api_client.default_headers, query.get("_headers") or {}]
                    for k, v in source.items()}
-        for field, name in [("x_lr_cursor", "x-lr-cursor"), ("x_lr_limit", "x-lr-limit")]:
+        for field, name in [("x_reacon_cursor", "x-reacon-cursor"), ("x_reacon_limit", "x-reacon-limit")]:
             if query.get(field) is None and name in headers:
-                query[field] = int(headers[name]) if field == "x_lr_limit" else headers[name]
-        query["_headers"] = {k: v for k, v in (query.get("_headers") or {}).items() if k.lower() not in ("x-lr-cursor", "x-lr-limit")}
-        if mentions and query.get("x_lr_limit") is not None:
-            query["limit"] = query["x_lr_limit"]
+                query[field] = int(headers[name]) if field == "x_reacon_limit" else headers[name]
+        query["_headers"] = {k: v for k, v in (query.get("_headers") or {}).items() if k.lower() not in ("x-reacon-cursor", "x-reacon-limit")}
+        if mentions and query.get("x_reacon_limit") is not None:
+            query["limit"] = query["x_reacon_limit"]
         return query
 
     def pages(self, *, max_pages=100, max_items=10000, allow_paid_requests=False, **query):

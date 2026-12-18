@@ -172,14 +172,9 @@ class HttpTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(caught.exception.phase, "total")
         self.assertLess(time.monotonic() - started, 0.8)
 
-    async def test_tuple_keeps_phase_limits_and_configured_total(self):
-        with self.assertRaises(reacon_sdk.ReaconRequestTimeoutError) as caught:
-            await self.counts(self.client("trickle-body", 0.12), _request_timeout=(0.2, 0.2))
-        self.assertEqual(caught.exception.phase, "total")
-        with self.assertRaises(reacon_sdk.ReaconRequestTimeoutError) as caught:
-            await self.counts(self.client("hang-body", 1.0), _request_timeout=(0.2, 0.05))
-        self.assertEqual(caught.exception.phase, "read")
-        self.assertEqual(caught.exception.timeout_seconds, 0.05)
+    async def test_timeout_tuple_is_refused(self):
+        with self.assertRaises(ValueError):
+            await self.counts(self.client("slow-success", 0.05), _request_timeout=(0.2, 0.2))
 
     async def test_raw_method_also_finishes_body_under_deadline(self):
         api = DomainsApi(self.client("hang-body", 0.08))
@@ -514,15 +509,15 @@ finally:
             self.assertEqual(len(calls), 1)
 
     async def test_email_pagination_requires_consent_and_updates_header_cursor(self):
-        client, transport, calls = self.page_fixture([{'results':[], 'nextCursor':'new'}, {'results':[], 'nextCursor':None}], headers={'x-lr-cursor':'start','x-lr-limit':'4'})
-        client.set_default_header('X-LR-Cursor', 'client-start')
+        client, transport, calls = self.page_fixture([{'results':[], 'nextCursor':'new'}, {'results':[], 'nextCursor':None}], headers={'x-reacon-cursor':'start','x-reacon-limit':'4'})
+        client.set_default_header('X-Reacon-Cursor', 'client-start')
         async with transport:
             resource = reacon_sdk.EmailsClient(client)
             with self.assertRaises(ValueError): await self.take(resource,'pages',{'domain':'example.invalid'})
             self.assertEqual(len(calls), 0)
             await self.take(resource,'pages',{'domain':'example.invalid','only_if_free':'true', 'limit':2})
-            self.assertEqual([r.headers['x-lr-cursor'] for r in calls], ['client-start','new'])
-            self.assertEqual([r.headers['x-lr-limit'] for r in calls], ['2','2'])
+            self.assertEqual([r.headers['x-reacon-cursor'] for r in calls], ['client-start','new'])
+            self.assertEqual([r.headers['x-reacon-limit'] for r in calls], ['2','2'])
             self.assertTrue(all(r.url.params['onlyIfFree']=='true' for r in calls))
 
 

@@ -102,13 +102,9 @@ async def request_with_policy(client: httpx.AsyncClient, args: dict, override, d
                               retry=None, default_retry=None) -> httpx.Response:
     total = positive_seconds(default_timeout)
     if isinstance(override, tuple):
-        if len(override) != 2:
-            raise ValueError("Timeout tuple must contain connect and read seconds")
-        connect, read = map(positive_seconds, override)
-        network = httpx.Timeout(total, connect=connect, read=read)
-    else:
-        total = positive_seconds(override) if override is not None else total
-        network = httpx.Timeout(total)
+        raise ValueError("Pass _request_timeout as seconds; (connect, read) tuples are not supported")
+    total = positive_seconds(override) if override is not None else total
+    network = httpx.Timeout(total)
     options = retry_options(default_retry if retry is None else retry)
     audited = args["method"].upper() == "GET" and any(
         re.fullmatch(pattern, urlsplit(str(args["url"])).path) for pattern in AUDITED_READS)
