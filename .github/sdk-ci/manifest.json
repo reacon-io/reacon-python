@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "family": "python",
-  "packageVersion": "10.0.0b5",
-  "canonicalVersion": "10.0.0-beta.5",
+  "packageVersion": "10.0.0b6",
+  "canonicalVersion": "10.0.0-beta.6",
   "image": "python@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
   "contractSha256": "285cce69acbf28565fcd4b1030eb0296f2588122d95ec18d31397750383b2270",
   "recordingIndexSha256": "063ea925b10d8c658ad6438e472ac62d1ffa0519b848cfa00f1a13e2d2906279",
