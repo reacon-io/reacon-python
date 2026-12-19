@@ -10072,7 +10072,7 @@ class IntegrationsApi:
     async def link_mcp_identity(
         self,
         team_id: UUID,
-        link_mcp_identity_request: LinkMcpIdentityRequest,
+        link_mcp_identity_request: Optional[LinkMcpIdentityRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -10093,7 +10093,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: UUID
-        :param link_mcp_identity_request: (required)
+        :param link_mcp_identity_request:
         :type link_mcp_identity_request: LinkMcpIdentityRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -10152,7 +10152,7 @@ class IntegrationsApi:
     async def link_mcp_identity_with_http_info(
         self,
         team_id: UUID,
-        link_mcp_identity_request: LinkMcpIdentityRequest,
+        link_mcp_identity_request: Optional[LinkMcpIdentityRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -10173,7 +10173,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: UUID
-        :param link_mcp_identity_request: (required)
+        :param link_mcp_identity_request:
         :type link_mcp_identity_request: LinkMcpIdentityRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -10232,7 +10232,7 @@ class IntegrationsApi:
     async def link_mcp_identity_without_preload_content(
         self,
         team_id: UUID,
-        link_mcp_identity_request: LinkMcpIdentityRequest,
+        link_mcp_identity_request: Optional[LinkMcpIdentityRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -10253,7 +10253,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: UUID
-        :param link_mcp_identity_request: (required)
+        :param link_mcp_identity_request:
         :type link_mcp_identity_request: LinkMcpIdentityRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -10308,7 +10308,7 @@ class IntegrationsApi:
     def link_mcp_identity_sync(
         self,
         team_id: UUID,
-        link_mcp_identity_request: LinkMcpIdentityRequest,
+        link_mcp_identity_request: Optional[LinkMcpIdentityRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -10345,7 +10345,7 @@ class IntegrationsApi:
     def link_mcp_identity_sync_with_http_info(
         self,
         team_id: UUID,
-        link_mcp_identity_request: LinkMcpIdentityRequest,
+        link_mcp_identity_request: Optional[LinkMcpIdentityRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -10382,7 +10382,7 @@ class IntegrationsApi:
     def link_mcp_identity_sync_without_preload_content(
         self,
         team_id: UUID,
-        link_mcp_identity_request: LinkMcpIdentityRequest,
+        link_mcp_identity_request: Optional[LinkMcpIdentityRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12519,7 +12519,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        preview_sheet_workflow_request: PreviewSheetWorkflowRequest,
+        preview_sheet_workflow_request: Optional[PreviewSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12542,7 +12542,7 @@ class IntegrationsApi:
         :type team_id: str
         :param workflow_id: (required)
         :type workflow_id: str
-        :param preview_sheet_workflow_request: (required)
+        :param preview_sheet_workflow_request:
         :type preview_sheet_workflow_request: PreviewSheetWorkflowRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -12603,7 +12603,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        preview_sheet_workflow_request: PreviewSheetWorkflowRequest,
+        preview_sheet_workflow_request: Optional[PreviewSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12626,7 +12626,7 @@ class IntegrationsApi:
         :type team_id: str
         :param workflow_id: (required)
         :type workflow_id: str
-        :param preview_sheet_workflow_request: (required)
+        :param preview_sheet_workflow_request:
         :type preview_sheet_workflow_request: PreviewSheetWorkflowRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -12687,7 +12687,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        preview_sheet_workflow_request: PreviewSheetWorkflowRequest,
+        preview_sheet_workflow_request: Optional[PreviewSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12710,7 +12710,7 @@ class IntegrationsApi:
         :type team_id: str
         :param workflow_id: (required)
         :type workflow_id: str
-        :param preview_sheet_workflow_request: (required)
+        :param preview_sheet_workflow_request:
         :type preview_sheet_workflow_request: PreviewSheetWorkflowRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -12767,7 +12767,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        preview_sheet_workflow_request: PreviewSheetWorkflowRequest,
+        preview_sheet_workflow_request: Optional[PreviewSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12806,7 +12806,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        preview_sheet_workflow_request: PreviewSheetWorkflowRequest,
+        preview_sheet_workflow_request: Optional[PreviewSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12845,7 +12845,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        preview_sheet_workflow_request: PreviewSheetWorkflowRequest,
+        preview_sheet_workflow_request: Optional[PreviewSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12966,7 +12966,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest],
+        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -12989,7 +12989,7 @@ class IntegrationsApi:
         :type team_id: str
         :param connection_id: (required)
         :type connection_id: str
-        :param queue_integration_lead_export_request: (required)
+        :param queue_integration_lead_export_request:
         :type queue_integration_lead_export_request: QueueIntegrationLeadExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13050,7 +13050,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest],
+        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13073,7 +13073,7 @@ class IntegrationsApi:
         :type team_id: str
         :param connection_id: (required)
         :type connection_id: str
-        :param queue_integration_lead_export_request: (required)
+        :param queue_integration_lead_export_request:
         :type queue_integration_lead_export_request: QueueIntegrationLeadExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13134,7 +13134,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest],
+        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13157,7 +13157,7 @@ class IntegrationsApi:
         :type team_id: str
         :param connection_id: (required)
         :type connection_id: str
-        :param queue_integration_lead_export_request: (required)
+        :param queue_integration_lead_export_request:
         :type queue_integration_lead_export_request: QueueIntegrationLeadExportRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13214,7 +13214,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest],
+        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13253,7 +13253,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest],
+        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13292,7 +13292,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest],
+        queue_integration_lead_export_request: Optional[QueueIntegrationLeadExportRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13413,7 +13413,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_notification_test_request: QueueNotificationTestRequest,
+        queue_notification_test_request: Optional[QueueNotificationTestRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13436,7 +13436,7 @@ class IntegrationsApi:
         :type team_id: str
         :param connection_id: (required)
         :type connection_id: str
-        :param queue_notification_test_request: (required)
+        :param queue_notification_test_request:
         :type queue_notification_test_request: QueueNotificationTestRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13497,7 +13497,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_notification_test_request: QueueNotificationTestRequest,
+        queue_notification_test_request: Optional[QueueNotificationTestRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13520,7 +13520,7 @@ class IntegrationsApi:
         :type team_id: str
         :param connection_id: (required)
         :type connection_id: str
-        :param queue_notification_test_request: (required)
+        :param queue_notification_test_request:
         :type queue_notification_test_request: QueueNotificationTestRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13581,7 +13581,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_notification_test_request: QueueNotificationTestRequest,
+        queue_notification_test_request: Optional[QueueNotificationTestRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13604,7 +13604,7 @@ class IntegrationsApi:
         :type team_id: str
         :param connection_id: (required)
         :type connection_id: str
-        :param queue_notification_test_request: (required)
+        :param queue_notification_test_request:
         :type queue_notification_test_request: QueueNotificationTestRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13661,7 +13661,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_notification_test_request: QueueNotificationTestRequest,
+        queue_notification_test_request: Optional[QueueNotificationTestRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13700,7 +13700,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_notification_test_request: QueueNotificationTestRequest,
+        queue_notification_test_request: Optional[QueueNotificationTestRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -13739,7 +13739,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         connection_id: StrictStr,
-        queue_notification_test_request: QueueNotificationTestRequest,
+        queue_notification_test_request: Optional[QueueNotificationTestRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -14754,7 +14754,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        run_sheet_workflow_request: RunSheetWorkflowRequest,
+        run_sheet_workflow_request: Optional[RunSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -14777,7 +14777,7 @@ class IntegrationsApi:
         :type team_id: str
         :param workflow_id: (required)
         :type workflow_id: str
-        :param run_sheet_workflow_request: (required)
+        :param run_sheet_workflow_request:
         :type run_sheet_workflow_request: RunSheetWorkflowRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -14838,7 +14838,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        run_sheet_workflow_request: RunSheetWorkflowRequest,
+        run_sheet_workflow_request: Optional[RunSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -14861,7 +14861,7 @@ class IntegrationsApi:
         :type team_id: str
         :param workflow_id: (required)
         :type workflow_id: str
-        :param run_sheet_workflow_request: (required)
+        :param run_sheet_workflow_request:
         :type run_sheet_workflow_request: RunSheetWorkflowRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -14922,7 +14922,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        run_sheet_workflow_request: RunSheetWorkflowRequest,
+        run_sheet_workflow_request: Optional[RunSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -14945,7 +14945,7 @@ class IntegrationsApi:
         :type team_id: str
         :param workflow_id: (required)
         :type workflow_id: str
-        :param run_sheet_workflow_request: (required)
+        :param run_sheet_workflow_request:
         :type run_sheet_workflow_request: RunSheetWorkflowRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -15002,7 +15002,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        run_sheet_workflow_request: RunSheetWorkflowRequest,
+        run_sheet_workflow_request: Optional[RunSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15041,7 +15041,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        run_sheet_workflow_request: RunSheetWorkflowRequest,
+        run_sheet_workflow_request: Optional[RunSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15080,7 +15080,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         workflow_id: Annotated[str, Field(min_length=36, strict=True, max_length=36)],
-        run_sheet_workflow_request: RunSheetWorkflowRequest,
+        run_sheet_workflow_request: Optional[RunSheetWorkflowRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15629,7 +15629,7 @@ class IntegrationsApi:
     async def start_attio_o_auth(
         self,
         team_id: StrictStr,
-        start_attio_o_auth_request: StartAttioOAuthRequest,
+        start_attio_o_auth_request: Optional[StartAttioOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15650,7 +15650,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: str
-        :param start_attio_o_auth_request: (required)
+        :param start_attio_o_auth_request:
         :type start_attio_o_auth_request: StartAttioOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -15709,7 +15709,7 @@ class IntegrationsApi:
     async def start_attio_o_auth_with_http_info(
         self,
         team_id: StrictStr,
-        start_attio_o_auth_request: StartAttioOAuthRequest,
+        start_attio_o_auth_request: Optional[StartAttioOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15730,7 +15730,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: str
-        :param start_attio_o_auth_request: (required)
+        :param start_attio_o_auth_request:
         :type start_attio_o_auth_request: StartAttioOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -15789,7 +15789,7 @@ class IntegrationsApi:
     async def start_attio_o_auth_without_preload_content(
         self,
         team_id: StrictStr,
-        start_attio_o_auth_request: StartAttioOAuthRequest,
+        start_attio_o_auth_request: Optional[StartAttioOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15810,7 +15810,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: str
-        :param start_attio_o_auth_request: (required)
+        :param start_attio_o_auth_request:
         :type start_attio_o_auth_request: StartAttioOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -15865,7 +15865,7 @@ class IntegrationsApi:
     def start_attio_o_auth_sync(
         self,
         team_id: StrictStr,
-        start_attio_o_auth_request: StartAttioOAuthRequest,
+        start_attio_o_auth_request: Optional[StartAttioOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15902,7 +15902,7 @@ class IntegrationsApi:
     def start_attio_o_auth_sync_with_http_info(
         self,
         team_id: StrictStr,
-        start_attio_o_auth_request: StartAttioOAuthRequest,
+        start_attio_o_auth_request: Optional[StartAttioOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -15939,7 +15939,7 @@ class IntegrationsApi:
     def start_attio_o_auth_sync_without_preload_content(
         self,
         team_id: StrictStr,
-        start_attio_o_auth_request: StartAttioOAuthRequest,
+        start_attio_o_auth_request: Optional[StartAttioOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16055,7 +16055,7 @@ class IntegrationsApi:
     async def start_google_sheets_o_auth(
         self,
         team_id: StrictStr,
-        start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest,
+        start_google_sheets_o_auth_request: Optional[StartGoogleSheetsOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16076,7 +16076,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: str
-        :param start_google_sheets_o_auth_request: (required)
+        :param start_google_sheets_o_auth_request:
         :type start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -16135,7 +16135,7 @@ class IntegrationsApi:
     async def start_google_sheets_o_auth_with_http_info(
         self,
         team_id: StrictStr,
-        start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest,
+        start_google_sheets_o_auth_request: Optional[StartGoogleSheetsOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16156,7 +16156,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: str
-        :param start_google_sheets_o_auth_request: (required)
+        :param start_google_sheets_o_auth_request:
         :type start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -16215,7 +16215,7 @@ class IntegrationsApi:
     async def start_google_sheets_o_auth_without_preload_content(
         self,
         team_id: StrictStr,
-        start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest,
+        start_google_sheets_o_auth_request: Optional[StartGoogleSheetsOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16236,7 +16236,7 @@ class IntegrationsApi:
 
         :param team_id: (required)
         :type team_id: str
-        :param start_google_sheets_o_auth_request: (required)
+        :param start_google_sheets_o_auth_request:
         :type start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -16291,7 +16291,7 @@ class IntegrationsApi:
     def start_google_sheets_o_auth_sync(
         self,
         team_id: StrictStr,
-        start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest,
+        start_google_sheets_o_auth_request: Optional[StartGoogleSheetsOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16328,7 +16328,7 @@ class IntegrationsApi:
     def start_google_sheets_o_auth_sync_with_http_info(
         self,
         team_id: StrictStr,
-        start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest,
+        start_google_sheets_o_auth_request: Optional[StartGoogleSheetsOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16365,7 +16365,7 @@ class IntegrationsApi:
     def start_google_sheets_o_auth_sync_without_preload_content(
         self,
         team_id: StrictStr,
-        start_google_sheets_o_auth_request: StartGoogleSheetsOAuthRequest,
+        start_google_sheets_o_auth_request: Optional[StartGoogleSheetsOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16482,7 +16482,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         provider: StrictStr,
-        start_integration_o_auth_request: StartIntegrationOAuthRequest,
+        start_integration_o_auth_request: Optional[StartIntegrationOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16505,7 +16505,7 @@ class IntegrationsApi:
         :type team_id: str
         :param provider: (required)
         :type provider: str
-        :param start_integration_o_auth_request: (required)
+        :param start_integration_o_auth_request:
         :type start_integration_o_auth_request: StartIntegrationOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -16566,7 +16566,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         provider: StrictStr,
-        start_integration_o_auth_request: StartIntegrationOAuthRequest,
+        start_integration_o_auth_request: Optional[StartIntegrationOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16589,7 +16589,7 @@ class IntegrationsApi:
         :type team_id: str
         :param provider: (required)
         :type provider: str
-        :param start_integration_o_auth_request: (required)
+        :param start_integration_o_auth_request:
         :type start_integration_o_auth_request: StartIntegrationOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -16650,7 +16650,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         provider: StrictStr,
-        start_integration_o_auth_request: StartIntegrationOAuthRequest,
+        start_integration_o_auth_request: Optional[StartIntegrationOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16673,7 +16673,7 @@ class IntegrationsApi:
         :type team_id: str
         :param provider: (required)
         :type provider: str
-        :param start_integration_o_auth_request: (required)
+        :param start_integration_o_auth_request:
         :type start_integration_o_auth_request: StartIntegrationOAuthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -16730,7 +16730,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         provider: StrictStr,
-        start_integration_o_auth_request: StartIntegrationOAuthRequest,
+        start_integration_o_auth_request: Optional[StartIntegrationOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16769,7 +16769,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         provider: StrictStr,
-        start_integration_o_auth_request: StartIntegrationOAuthRequest,
+        start_integration_o_auth_request: Optional[StartIntegrationOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -16808,7 +16808,7 @@ class IntegrationsApi:
         self,
         team_id: StrictStr,
         provider: StrictStr,
-        start_integration_o_auth_request: StartIntegrationOAuthRequest,
+        start_integration_o_auth_request: Optional[StartIntegrationOAuthRequest] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
