@@ -2295,7 +2295,7 @@ class LeadsApi:
     async def update_lead(
         self,
         lead_id: StrictStr,
-        update_lead_request: Optional[UpdateLeadRequest] = None,
+        update_lead_request: UpdateLeadRequest,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2316,7 +2316,7 @@ class LeadsApi:
 
         :param lead_id: (required)
         :type lead_id: str
-        :param update_lead_request:
+        :param update_lead_request: (required)
         :type update_lead_request: UpdateLeadRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2374,7 +2374,7 @@ class LeadsApi:
     async def update_lead_with_http_info(
         self,
         lead_id: StrictStr,
-        update_lead_request: Optional[UpdateLeadRequest] = None,
+        update_lead_request: UpdateLeadRequest,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2395,7 +2395,7 @@ class LeadsApi:
 
         :param lead_id: (required)
         :type lead_id: str
-        :param update_lead_request:
+        :param update_lead_request: (required)
         :type update_lead_request: UpdateLeadRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2453,7 +2453,7 @@ class LeadsApi:
     async def update_lead_without_preload_content(
         self,
         lead_id: StrictStr,
-        update_lead_request: Optional[UpdateLeadRequest] = None,
+        update_lead_request: UpdateLeadRequest,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2474,7 +2474,7 @@ class LeadsApi:
 
         :param lead_id: (required)
         :type lead_id: str
-        :param update_lead_request:
+        :param update_lead_request: (required)
         :type update_lead_request: UpdateLeadRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2528,7 +2528,7 @@ class LeadsApi:
     def update_lead_sync(
         self,
         lead_id: StrictStr,
-        update_lead_request: Optional[UpdateLeadRequest] = None,
+        update_lead_request: UpdateLeadRequest,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2565,7 +2565,7 @@ class LeadsApi:
     def update_lead_sync_with_http_info(
         self,
         lead_id: StrictStr,
-        update_lead_request: Optional[UpdateLeadRequest] = None,
+        update_lead_request: UpdateLeadRequest,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2602,7 +2602,7 @@ class LeadsApi:
     def update_lead_sync_without_preload_content(
         self,
         lead_id: StrictStr,
-        update_lead_request: Optional[UpdateLeadRequest] = None,
+        update_lead_request: UpdateLeadRequest,
         _retry: Any = None,
         _request_timeout: Union[
             None,
