@@ -284,6 +284,8 @@ reacon_sdk/models/mail_get_tracking_domain_response200_domain.py
 reacon_sdk/models/mail_get_webhooks_response200.py
 reacon_sdk/models/mail_get_webhooks_response200_subscriptions_inner.py
 reacon_sdk/models/mail_imap_cursor.py
+reacon_sdk/models/mail_imap_skipped_messages.py
+reacon_sdk/models/mail_imap_skipped_messages_recent_inner.py
 reacon_sdk/models/mail_inbox_message_record.py
 reacon_sdk/models/mail_mail_address.py
 reacon_sdk/models/mail_mail_attachment_reference.py

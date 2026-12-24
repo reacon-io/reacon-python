@@ -1,6 +1,6 @@
 [project]
 name = "reacon_sdk"
-version = "10.0.0b8"
+version = "11.0.0b2"
 description = "Reacon API"
 authors = [
   {name = "Reacon",email = "achazal@reacon.io"},
