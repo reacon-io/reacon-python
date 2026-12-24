@@ -31,14 +31,25 @@ class MailConversationEntryLastErrorAnyOf(BaseModel):
     message: StrictStr
     outcome: StrictStr
     retry_after_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="retryAfterMs")
+    scope: Optional[StrictStr] = Field(default=None, description="`sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["code", "message", "outcome", "retryAfterMs"]
+    __properties: ClassVar[List[str]] = ["code", "message", "outcome", "retryAfterMs", "scope"]
 
     @field_validator('outcome')
     def outcome_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['temporary_failure']):
             raise ValueError("must be one of enum values ('temporary_failure')")
+        return value
+
+    @field_validator('scope')
+    def scope_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['sender']):
+            raise ValueError("must be one of enum values ('sender')")
         return value
 
     model_config = ConfigDict(
@@ -103,7 +114,8 @@ class MailConversationEntryLastErrorAnyOf(BaseModel):
             "code": obj.get("code"),
             "message": obj.get("message"),
             "outcome": obj.get("outcome"),
-            "retryAfterMs": obj.get("retryAfterMs")
+            "retryAfterMs": obj.get("retryAfterMs"),
+            "scope": obj.get("scope")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
         # store additional fields in additional_properties

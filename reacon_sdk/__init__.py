@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "10.0.0b8"
+__version__ = "11.0.0b2"
 
 # Define package exports
 __all__ = [
@@ -298,6 +298,8 @@ __all__ = [
     "MailGetWebhooksResponse200",
     "MailGetWebhooksResponse200SubscriptionsInner",
     "MailImapCursor",
+    "MailImapSkippedMessages",
+    "MailImapSkippedMessagesRecentInner",
     "MailInboxMessageRecord",
     "MailMailAddress",
     "MailMailAttachmentReference",
@@ -972,6 +974,8 @@ from reacon_sdk.models.mail_get_tracking_domain_response200_domain import MailGe
 from reacon_sdk.models.mail_get_webhooks_response200 import MailGetWebhooksResponse200 as MailGetWebhooksResponse200
 from reacon_sdk.models.mail_get_webhooks_response200_subscriptions_inner import MailGetWebhooksResponse200SubscriptionsInner as MailGetWebhooksResponse200SubscriptionsInner
 from reacon_sdk.models.mail_imap_cursor import MailImapCursor as MailImapCursor
+from reacon_sdk.models.mail_imap_skipped_messages import MailImapSkippedMessages as MailImapSkippedMessages
+from reacon_sdk.models.mail_imap_skipped_messages_recent_inner import MailImapSkippedMessagesRecentInner as MailImapSkippedMessagesRecentInner
 from reacon_sdk.models.mail_inbox_message_record import MailInboxMessageRecord as MailInboxMessageRecord
 from reacon_sdk.models.mail_mail_address import MailMailAddress as MailMailAddress
 from reacon_sdk.models.mail_mail_attachment_reference import MailMailAttachmentReference as MailMailAttachmentReference

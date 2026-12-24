@@ -57,7 +57,7 @@ class InsightsApi:
     ) -> InsightsResponse:
         """Extract insights associated with an email
 
-        Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
 
         :param email: (required)
         :type email: str
@@ -95,6 +95,7 @@ class InsightsApi:
             '200': "InsightsResponse",
             '400': "ApiError",
             '401': "ApiError",
+            '402': "ApiError",
             '403': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
@@ -131,7 +132,7 @@ class InsightsApi:
     ) -> ApiResponse[InsightsResponse]:
         """Extract insights associated with an email
 
-        Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
 
         :param email: (required)
         :type email: str
@@ -169,6 +170,7 @@ class InsightsApi:
             '200': "InsightsResponse",
             '400': "ApiError",
             '401': "ApiError",
+            '402': "ApiError",
             '403': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
@@ -205,7 +207,7 @@ class InsightsApi:
     ) -> RESTResponseType:
         """Extract insights associated with an email
 
-        Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
 
         :param email: (required)
         :type email: str
@@ -243,6 +245,7 @@ class InsightsApi:
             '200': "InsightsResponse",
             '400': "ApiError",
             '401': "ApiError",
+            '402': "ApiError",
             '403': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
