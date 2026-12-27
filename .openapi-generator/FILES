@@ -100,6 +100,7 @@ reacon_sdk/models/email_not_found_error_error.py
 reacon_sdk/models/email_page.py
 reacon_sdk/models/email_page_results_inner.py
 reacon_sdk/models/email_reveal_response.py
+reacon_sdk/models/email_reveal_response_mentions_inner.py
 reacon_sdk/models/email_reveal_response_profile.py
 reacon_sdk/models/excel_workbook_inspection_response.py
 reacon_sdk/models/excel_workbook_inspection_response_inspection.py

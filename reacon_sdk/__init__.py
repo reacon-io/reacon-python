@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "12.0.0b1"
+__version__ = "12.0.0b2"
 
 # Define package exports
 __all__ = [
@@ -114,6 +114,7 @@ __all__ = [
     "EmailPage",
     "EmailPageResultsInner",
     "EmailRevealResponse",
+    "EmailRevealResponseMentionsInner",
     "EmailRevealResponseProfile",
     "ExcelWorkbookInspectionResponse",
     "ExcelWorkbookInspectionResponseInspection",
@@ -790,6 +791,7 @@ from reacon_sdk.models.email_not_found_error_error import EmailNotFoundErrorErro
 from reacon_sdk.models.email_page import EmailPage as EmailPage
 from reacon_sdk.models.email_page_results_inner import EmailPageResultsInner as EmailPageResultsInner
 from reacon_sdk.models.email_reveal_response import EmailRevealResponse as EmailRevealResponse
+from reacon_sdk.models.email_reveal_response_mentions_inner import EmailRevealResponseMentionsInner as EmailRevealResponseMentionsInner
 from reacon_sdk.models.email_reveal_response_profile import EmailRevealResponseProfile as EmailRevealResponseProfile
 from reacon_sdk.models.excel_workbook_inspection_response import ExcelWorkbookInspectionResponse as ExcelWorkbookInspectionResponse
 from reacon_sdk.models.excel_workbook_inspection_response_inspection import ExcelWorkbookInspectionResponseInspection as ExcelWorkbookInspectionResponseInspection
