@@ -15,7 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from reacon_sdk.models.delete_email_response import DeleteEmailResponse
@@ -432,7 +432,7 @@ class EmailsApi:
     async def list_email_mentions(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
@@ -452,7 +452,7 @@ class EmailsApi:
     ) -> EmailMentionsPage:
         """List sources mentioning an email
 
-        Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 
         :param email: (required)
         :type email: str
@@ -502,7 +502,7 @@ class EmailsApi:
             '200': "EmailMentionsPage",
             '400': "ApiError",
             '401': "ApiError",
-            '403': "ApiError",
+            '403': "InsightsRequiredError",
             '429': "ApiError",
             '500': "ApiError",
             'default': "ApiError",
@@ -522,7 +522,7 @@ class EmailsApi:
     async def list_email_mentions_with_http_info(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
@@ -542,7 +542,7 @@ class EmailsApi:
     ) -> ApiResponse[EmailMentionsPage]:
         """List sources mentioning an email
 
-        Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 
         :param email: (required)
         :type email: str
@@ -592,7 +592,7 @@ class EmailsApi:
             '200': "EmailMentionsPage",
             '400': "ApiError",
             '401': "ApiError",
-            '403': "ApiError",
+            '403': "InsightsRequiredError",
             '429': "ApiError",
             '500': "ApiError",
             'default': "ApiError",
@@ -612,7 +612,7 @@ class EmailsApi:
     async def list_email_mentions_without_preload_content(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
@@ -632,7 +632,7 @@ class EmailsApi:
     ) -> RESTResponseType:
         """List sources mentioning an email
 
-        Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
 
         :param email: (required)
         :type email: str
@@ -682,7 +682,7 @@ class EmailsApi:
             '200': "EmailMentionsPage",
             '400': "ApiError",
             '401': "ApiError",
-            '403': "ApiError",
+            '403': "InsightsRequiredError",
             '429': "ApiError",
             '500': "ApiError",
             'default': "ApiError",
@@ -698,7 +698,7 @@ class EmailsApi:
     def list_email_mentions_sync(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
@@ -741,7 +741,7 @@ class EmailsApi:
     def list_email_mentions_sync_with_http_info(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
@@ -784,7 +784,7 @@ class EmailsApi:
     def list_email_mentions_sync_without_preload_content(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         cursor: Optional[StrictStr] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
@@ -909,7 +909,6 @@ class EmailsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         cursor: Optional[StrictStr] = None,
-        sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
@@ -929,7 +928,7 @@ class EmailsApi:
     ) -> EmailPage:
         """List and reveal emails for a domain
 
-        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 
         :param domain: (required)
         :type domain: str
@@ -939,8 +938,6 @@ class EmailsApi:
         :type offset: int
         :param cursor:
         :type cursor: str
-        :param sources_limit:
-        :type sources_limit: int
         :param only_if_free:
         :type only_if_free: str
         :param x_reacon_cursor: Overrides the query cursor.
@@ -974,7 +971,6 @@ class EmailsApi:
             limit=limit,
             offset=offset,
             cursor=cursor,
-            sources_limit=sources_limit,
             only_if_free=only_if_free,
             x_reacon_cursor=x_reacon_cursor,
             x_reacon_limit=x_reacon_limit,
@@ -1011,7 +1007,6 @@ class EmailsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         cursor: Optional[StrictStr] = None,
-        sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
@@ -1031,7 +1026,7 @@ class EmailsApi:
     ) -> ApiResponse[EmailPage]:
         """List and reveal emails for a domain
 
-        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 
         :param domain: (required)
         :type domain: str
@@ -1041,8 +1036,6 @@ class EmailsApi:
         :type offset: int
         :param cursor:
         :type cursor: str
-        :param sources_limit:
-        :type sources_limit: int
         :param only_if_free:
         :type only_if_free: str
         :param x_reacon_cursor: Overrides the query cursor.
@@ -1076,7 +1069,6 @@ class EmailsApi:
             limit=limit,
             offset=offset,
             cursor=cursor,
-            sources_limit=sources_limit,
             only_if_free=only_if_free,
             x_reacon_cursor=x_reacon_cursor,
             x_reacon_limit=x_reacon_limit,
@@ -1113,7 +1105,6 @@ class EmailsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         cursor: Optional[StrictStr] = None,
-        sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
@@ -1133,7 +1124,7 @@ class EmailsApi:
     ) -> RESTResponseType:
         """List and reveal emails for a domain
 
-        Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
 
         :param domain: (required)
         :type domain: str
@@ -1143,8 +1134,6 @@ class EmailsApi:
         :type offset: int
         :param cursor:
         :type cursor: str
-        :param sources_limit:
-        :type sources_limit: int
         :param only_if_free:
         :type only_if_free: str
         :param x_reacon_cursor: Overrides the query cursor.
@@ -1178,7 +1167,6 @@ class EmailsApi:
             limit=limit,
             offset=offset,
             cursor=cursor,
-            sources_limit=sources_limit,
             only_if_free=only_if_free,
             x_reacon_cursor=x_reacon_cursor,
             x_reacon_limit=x_reacon_limit,
@@ -1211,7 +1199,6 @@ class EmailsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         cursor: Optional[StrictStr] = None,
-        sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
@@ -1240,7 +1227,6 @@ class EmailsApi:
                 limit=limit,
                 offset=offset,
                 cursor=cursor,
-                sources_limit=sources_limit,
                 only_if_free=only_if_free,
                 x_reacon_cursor=x_reacon_cursor,
                 x_reacon_limit=x_reacon_limit,
@@ -1260,7 +1246,6 @@ class EmailsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         cursor: Optional[StrictStr] = None,
-        sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
@@ -1289,7 +1274,6 @@ class EmailsApi:
                 limit=limit,
                 offset=offset,
                 cursor=cursor,
-                sources_limit=sources_limit,
                 only_if_free=only_if_free,
                 x_reacon_cursor=x_reacon_cursor,
                 x_reacon_limit=x_reacon_limit,
@@ -1309,7 +1293,6 @@ class EmailsApi:
         limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         cursor: Optional[StrictStr] = None,
-        sources_limit: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
         only_if_free: Optional[StrictStr] = None,
         x_reacon_cursor: Annotated[Optional[StrictStr], Field(description="Overrides the query cursor.")] = None,
         x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size; capped by the query limit when both are provided.")] = None,
@@ -1338,7 +1321,6 @@ class EmailsApi:
                 limit=limit,
                 offset=offset,
                 cursor=cursor,
-                sources_limit=sources_limit,
                 only_if_free=only_if_free,
                 x_reacon_cursor=x_reacon_cursor,
                 x_reacon_limit=x_reacon_limit,
@@ -1357,7 +1339,6 @@ class EmailsApi:
         limit,
         offset,
         cursor,
-        sources_limit,
         only_if_free,
         x_reacon_cursor,
         x_reacon_limit,
@@ -1398,10 +1379,6 @@ class EmailsApi:
         if cursor is not None:
             
             _query_params.append(('cursor', cursor))
-            
-        if sources_limit is not None:
-            
-            _query_params.append(('sourcesLimit', sources_limit))
             
         if only_if_free is not None:
             
@@ -1451,8 +1428,7 @@ class EmailsApi:
     async def reveal_email(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1469,14 +1445,12 @@ class EmailsApi:
     ) -> EmailRevealResponse:
         """Reveal an email profile
 
-        Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
 
         :param email: (required)
         :type email: str
-        :param limit:
+        :param limit: Ignored, removed in the next release.
         :type limit: int
-        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1502,7 +1476,6 @@ class EmailsApi:
         _param = self._reveal_email_serialize(
             email=email,
             limit=limit,
-            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1535,8 +1508,7 @@ class EmailsApi:
     async def reveal_email_with_http_info(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1553,14 +1525,12 @@ class EmailsApi:
     ) -> ApiResponse[EmailRevealResponse]:
         """Reveal an email profile
 
-        Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
 
         :param email: (required)
         :type email: str
-        :param limit:
+        :param limit: Ignored, removed in the next release.
         :type limit: int
-        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1586,7 +1556,6 @@ class EmailsApi:
         _param = self._reveal_email_serialize(
             email=email,
             limit=limit,
-            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1619,8 +1588,7 @@ class EmailsApi:
     async def reveal_email_without_preload_content(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1637,14 +1605,12 @@ class EmailsApi:
     ) -> RESTResponseType:
         """Reveal an email profile
 
-        Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
 
         :param email: (required)
         :type email: str
-        :param limit:
+        :param limit: Ignored, removed in the next release.
         :type limit: int
-        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1670,7 +1636,6 @@ class EmailsApi:
         _param = self._reveal_email_serialize(
             email=email,
             limit=limit,
-            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1699,8 +1664,7 @@ class EmailsApi:
     def reveal_email_sync(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1724,7 +1688,6 @@ class EmailsApi:
             self.reveal_email(
                 email=email,
                 limit=limit,
-                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1738,8 +1701,7 @@ class EmailsApi:
     def reveal_email_sync_with_http_info(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1763,7 +1725,6 @@ class EmailsApi:
             self.reveal_email_with_http_info(
                 email=email,
                 limit=limit,
-                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1777,8 +1738,7 @@ class EmailsApi:
     def reveal_email_sync_without_preload_content(
         self,
         email: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1802,7 +1762,6 @@ class EmailsApi:
             self.reveal_email_without_preload_content(
                 email=email,
                 limit=limit,
-                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -1816,7 +1775,6 @@ class EmailsApi:
         self,
         email,
         limit,
-        x_reacon_limit,
         _request_auth,
         _content_type,
         _headers,
@@ -1846,8 +1804,6 @@ class EmailsApi:
             _query_params.append(('limit', limit))
             
         # process the header parameters
-        if x_reacon_limit is not None:
-            _header_params['x-reacon-limit'] = x_reacon_limit
         # process the form parameters
         # process the body parameter
 
@@ -1887,8 +1843,7 @@ class EmailsApi:
     async def reveal_email_by_id(
         self,
         id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1905,14 +1860,12 @@ class EmailsApi:
     ) -> EmailRevealResponse:
         """Reveal an email profile by ID
 
-        Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
 
         :param id: (required)
         :type id: str
-        :param limit:
+        :param limit: Ignored, removed in the next release.
         :type limit: int
-        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1938,7 +1891,6 @@ class EmailsApi:
         _param = self._reveal_email_by_id_serialize(
             id=id,
             limit=limit,
-            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1971,8 +1923,7 @@ class EmailsApi:
     async def reveal_email_by_id_with_http_info(
         self,
         id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -1989,14 +1940,12 @@ class EmailsApi:
     ) -> ApiResponse[EmailRevealResponse]:
         """Reveal an email profile by ID
 
-        Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
 
         :param id: (required)
         :type id: str
-        :param limit:
+        :param limit: Ignored, removed in the next release.
         :type limit: int
-        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2022,7 +1971,6 @@ class EmailsApi:
         _param = self._reveal_email_by_id_serialize(
             id=id,
             limit=limit,
-            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2055,8 +2003,7 @@ class EmailsApi:
     async def reveal_email_by_id_without_preload_content(
         self,
         id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2073,14 +2020,12 @@ class EmailsApi:
     ) -> RESTResponseType:
         """Reveal an email profile by ID
 
-        Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
 
         :param id: (required)
         :type id: str
-        :param limit:
+        :param limit: Ignored, removed in the next release.
         :type limit: int
-        :param x_reacon_limit: Overrides the query limit, then bounded to 1–500.
-        :type x_reacon_limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2106,7 +2051,6 @@ class EmailsApi:
         _param = self._reveal_email_by_id_serialize(
             id=id,
             limit=limit,
-            x_reacon_limit=x_reacon_limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2135,8 +2079,7 @@ class EmailsApi:
     def reveal_email_by_id_sync(
         self,
         id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2160,7 +2103,6 @@ class EmailsApi:
             self.reveal_email_by_id(
                 id=id,
                 limit=limit,
-                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2174,8 +2116,7 @@ class EmailsApi:
     def reveal_email_by_id_sync_with_http_info(
         self,
         id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2199,7 +2140,6 @@ class EmailsApi:
             self.reveal_email_by_id_with_http_info(
                 id=id,
                 limit=limit,
-                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2213,8 +2153,7 @@ class EmailsApi:
     def reveal_email_by_id_sync_without_preload_content(
         self,
         id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        x_reacon_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Overrides the query limit, then bounded to 1–500.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Ignored, removed in the next release.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -2238,7 +2177,6 @@ class EmailsApi:
             self.reveal_email_by_id_without_preload_content(
                 id=id,
                 limit=limit,
-                x_reacon_limit=x_reacon_limit,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -2252,7 +2190,6 @@ class EmailsApi:
         self,
         id,
         limit,
-        x_reacon_limit,
         _request_auth,
         _content_type,
         _headers,
@@ -2282,8 +2219,6 @@ class EmailsApi:
             _query_params.append(('limit', limit))
             
         # process the header parameters
-        if x_reacon_limit is not None:
-            _header_params['x-reacon-limit'] = x_reacon_limit
         # process the form parameters
         # process the body parameter
 

@@ -31,13 +31,14 @@ class InsightMention(BaseModel):
     domain: StrictStr
     email_moved: StrictBool = Field(alias="emailMoved")
     error: Optional[StrictStr] = None
+    excerpt: Optional[StrictStr] = None
     first_seen: StrictStr = Field(alias="firstSeen")
     insight: Optional[PersonInsight] = None
     last_seen: StrictStr = Field(alias="lastSeen")
     source_type: StrictStr = Field(alias="sourceType")
     source_url: StrictStr = Field(alias="sourceUrl")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["domain", "emailMoved", "error", "firstSeen", "insight", "lastSeen", "sourceType", "sourceUrl"]
+    __properties: ClassVar[List[str]] = ["domain", "emailMoved", "error", "excerpt", "firstSeen", "insight", "lastSeen", "sourceType", "sourceUrl"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,6 +105,7 @@ class InsightMention(BaseModel):
             "domain": obj.get("domain"),
             "emailMoved": obj.get("emailMoved"),
             "error": obj.get("error"),
+            "excerpt": obj.get("excerpt"),
             "firstSeen": obj.get("firstSeen"),
             "insight": PersonInsight.from_dict(obj["insight"]) if obj.get("insight") is not None else None,
             "lastSeen": obj.get("lastSeen"),

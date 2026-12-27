@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,13 +30,16 @@ class InsightMentionExtractedEvent(BaseModel):
     domain: StrictStr
     email: StrictStr
     email_moved: StrictBool = Field(alias="emailMoved")
+    excerpt: Optional[StrictStr] = None
+    first_seen: StrictStr = Field(alias="firstSeen")
     index: StrictInt
     kind: StrictStr = Field(description="Known values: mention_extracted. Clients preserve future values.")
+    last_seen: StrictStr = Field(alias="lastSeen")
     source_type: StrictStr = Field(alias="sourceType")
     source_url: StrictStr = Field(alias="sourceUrl")
     total: StrictInt
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["domain", "email", "emailMoved", "index", "kind", "sourceType", "sourceUrl", "total"]
+    __properties: ClassVar[List[str]] = ["domain", "email", "emailMoved", "excerpt", "firstSeen", "index", "kind", "lastSeen", "sourceType", "sourceUrl", "total"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,8 +103,11 @@ class InsightMentionExtractedEvent(BaseModel):
             "domain": obj.get("domain"),
             "email": obj.get("email"),
             "emailMoved": obj.get("emailMoved"),
+            "excerpt": obj.get("excerpt"),
+            "firstSeen": obj.get("firstSeen"),
             "index": obj.get("index"),
             "kind": obj.get("kind"),
+            "lastSeen": obj.get("lastSeen"),
             "sourceType": obj.get("sourceType"),
             "sourceUrl": obj.get("sourceUrl"),
             "total": obj.get("total")

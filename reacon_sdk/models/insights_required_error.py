@@ -17,24 +17,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class EmailPageResultsInnerSourcesInner(BaseModel):
+class InsightsRequiredError(BaseModel):
     """
-    EmailPageResultsInnerSourcesInner
+    InsightsRequiredError
     """ # noqa: E501
-    domain: StrictStr
-    email: StrictStr
-    first_seen: StrictStr
-    last_seen: StrictStr
-    source_type: StrictStr
-    source_url: StrictStr
+    code: StrictStr
+    error: StrictStr
+    insights_url: Optional[StrictStr] = Field(default=None, alias="insightsUrl")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["domain", "email", "first_seen", "last_seen", "source_type", "source_url"]
+    __properties: ClassVar[List[str]] = ["code", "error", "insightsUrl"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -54,7 +51,7 @@ class EmailPageResultsInnerSourcesInner(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of EmailPageResultsInnerSourcesInner from a JSON string"""
+        """Create an instance of InsightsRequiredError from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -87,7 +84,7 @@ class EmailPageResultsInnerSourcesInner(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of EmailPageResultsInnerSourcesInner from a dict"""
+        """Create an instance of InsightsRequiredError from a dict"""
         if obj is None:
             return None
 
@@ -95,12 +92,9 @@ class EmailPageResultsInnerSourcesInner(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
-            "domain": obj.get("domain"),
-            "email": obj.get("email"),
-            "first_seen": obj.get("first_seen"),
-            "last_seen": obj.get("last_seen"),
-            "source_type": obj.get("source_type"),
-            "source_url": obj.get("source_url")
+            "code": obj.get("code"),
+            "error": obj.get("error"),
+            "insightsUrl": obj.get("insightsUrl")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
         # store additional fields in additional_properties
