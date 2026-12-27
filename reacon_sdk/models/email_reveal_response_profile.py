@@ -27,6 +27,7 @@ class EmailRevealResponseProfile(BaseModel):
     """
     EmailRevealResponseProfile
     """ # noqa: E501
+    active_sources: Optional[StrictInt] = None
     category: Optional[StrictStr] = None
     created_at: Optional[StrictStr] = None
     domain: StrictStr
@@ -43,7 +44,7 @@ class EmailRevealResponseProfile(BaseModel):
     status: StrictStr = Field(description="Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.")
     updated_at: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +93,11 @@ class EmailRevealResponseProfile(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if active_sources (nullable) is None
+        # and model_fields_set contains the field
+        if self.active_sources is None and "active_sources" in self.model_fields_set:
+            _dict['active_sources'] = None
+
         # set to None if category (nullable) is None
         # and model_fields_set contains the field
         if self.category is None and "category" in self.model_fields_set:
@@ -134,6 +140,7 @@ class EmailRevealResponseProfile(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "active_sources": obj.get("active_sources"),
             "category": obj.get("category"),
             "created_at": obj.get("created_at"),
             "domain": obj.get("domain"),

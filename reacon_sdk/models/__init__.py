@@ -86,7 +86,6 @@ from reacon_sdk.models.email_not_found_error import EmailNotFoundError
 from reacon_sdk.models.email_not_found_error_error import EmailNotFoundErrorError
 from reacon_sdk.models.email_page import EmailPage
 from reacon_sdk.models.email_page_results_inner import EmailPageResultsInner
-from reacon_sdk.models.email_page_results_inner_sources_inner import EmailPageResultsInnerSourcesInner
 from reacon_sdk.models.email_reveal_response import EmailRevealResponse
 from reacon_sdk.models.email_reveal_response_profile import EmailRevealResponseProfile
 from reacon_sdk.models.excel_workbook_inspection_response import ExcelWorkbookInspectionResponse
@@ -130,6 +129,7 @@ from reacon_sdk.models.insight_role import InsightRole
 from reacon_sdk.models.insight_social_profile import InsightSocialProfile
 from reacon_sdk.models.insight_source import InsightSource
 from reacon_sdk.models.insight_started_event import InsightStartedEvent
+from reacon_sdk.models.insights_required_error import InsightsRequiredError
 from reacon_sdk.models.insights_response import InsightsResponse
 from reacon_sdk.models.inspect_coda_table_request import InspectCodaTableRequest
 from reacon_sdk.models.inspect_excel_workbook_request import InspectExcelWorkbookRequest
