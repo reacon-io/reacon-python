@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, List, Optional
+from reacon_sdk.models.email_reveal_response_mentions_inner import EmailRevealResponseMentionsInner
 from reacon_sdk.models.email_reveal_response_profile import EmailRevealResponseProfile
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,9 +29,10 @@ class EmailRevealResponse(BaseModel):
     """
     EmailRevealResponse
     """ # noqa: E501
+    mentions: Optional[List[EmailRevealResponseMentionsInner]] = Field(default=None, description="No longer returned, removed in the next release. Use listEmailMentions.")
     profile: EmailRevealResponseProfile
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["profile"]
+    __properties: ClassVar[List[str]] = ["mentions", "profile"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +76,12 @@ class EmailRevealResponse(BaseModel):
             exclude_none=True,
             exclude_unset=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in mentions (list)
+        _items = []
+        if self.mentions:
+            for _item_mentions in self.mentions:
+                _items.append(_item_mentions.to_dict() if _item_mentions is not None else None)
+            _dict['mentions'] = _items
         # override the default output from pydantic by calling `to_dict()` of profile
         if self.profile:
             _dict['profile'] = self.profile.to_dict()
@@ -94,6 +102,7 @@ class EmailRevealResponse(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "mentions": [EmailRevealResponseMentionsInner.from_dict(_item) for _item in obj["mentions"]] if obj.get("mentions") is not None else None,
             "profile": EmailRevealResponseProfile.from_dict(obj["profile"]) if obj.get("profile") is not None else None
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
