@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "12.0.0b2"
+__version__ = "12.0.0b3"
 
 # Define package exports
 __all__ = [
@@ -113,8 +113,8 @@ __all__ = [
     "EmailNotFoundErrorError",
     "EmailPage",
     "EmailPageResultsInner",
+    "EmailPageResultsInnerSourcesInner",
     "EmailRevealResponse",
-    "EmailRevealResponseMentionsInner",
     "EmailRevealResponseProfile",
     "ExcelWorkbookInspectionResponse",
     "ExcelWorkbookInspectionResponseInspection",
@@ -157,7 +157,6 @@ __all__ = [
     "InsightSocialProfile",
     "InsightSource",
     "InsightStartedEvent",
-    "InsightsRequiredError",
     "InsightsResponse",
     "InspectCodaTableRequest",
     "InspectExcelWorkbookRequest",
@@ -790,8 +789,8 @@ from reacon_sdk.models.email_not_found_error import EmailNotFoundError as EmailN
 from reacon_sdk.models.email_not_found_error_error import EmailNotFoundErrorError as EmailNotFoundErrorError
 from reacon_sdk.models.email_page import EmailPage as EmailPage
 from reacon_sdk.models.email_page_results_inner import EmailPageResultsInner as EmailPageResultsInner
+from reacon_sdk.models.email_page_results_inner_sources_inner import EmailPageResultsInnerSourcesInner as EmailPageResultsInnerSourcesInner
 from reacon_sdk.models.email_reveal_response import EmailRevealResponse as EmailRevealResponse
-from reacon_sdk.models.email_reveal_response_mentions_inner import EmailRevealResponseMentionsInner as EmailRevealResponseMentionsInner
 from reacon_sdk.models.email_reveal_response_profile import EmailRevealResponseProfile as EmailRevealResponseProfile
 from reacon_sdk.models.excel_workbook_inspection_response import ExcelWorkbookInspectionResponse as ExcelWorkbookInspectionResponse
 from reacon_sdk.models.excel_workbook_inspection_response_inspection import ExcelWorkbookInspectionResponseInspection as ExcelWorkbookInspectionResponseInspection
@@ -834,7 +833,6 @@ from reacon_sdk.models.insight_role import InsightRole as InsightRole
 from reacon_sdk.models.insight_social_profile import InsightSocialProfile as InsightSocialProfile
 from reacon_sdk.models.insight_source import InsightSource as InsightSource
 from reacon_sdk.models.insight_started_event import InsightStartedEvent as InsightStartedEvent
-from reacon_sdk.models.insights_required_error import InsightsRequiredError as InsightsRequiredError
 from reacon_sdk.models.insights_response import InsightsResponse as InsightsResponse
 from reacon_sdk.models.inspect_coda_table_request import InspectCodaTableRequest as InspectCodaTableRequest
 from reacon_sdk.models.inspect_excel_workbook_request import InspectExcelWorkbookRequest as InspectExcelWorkbookRequest

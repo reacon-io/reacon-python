@@ -15,9 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
-from typing import Optional
-from typing_extensions import Annotated
+from pydantic import StrictStr
 from reacon_sdk.models.insights_response import InsightsResponse
 
 from reacon_sdk.api_client import ApiClient, RequestSerialized
@@ -43,7 +41,6 @@ class InsightsApi:
     async def get_email_insights(
         self,
         email: StrictStr,
-        price: Annotated[Optional[StrictInt], Field(description="The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -60,12 +57,10 @@ class InsightsApi:
     ) -> InsightsResponse:
         """Find the pages and platforms that show an email
 
-        Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
 
         :param email: (required)
         :type email: str
-        :param price: The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.
-        :type price: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -90,7 +85,6 @@ class InsightsApi:
 
         _param = self._get_email_insights_serialize(
             email=email,
-            price=price,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -124,7 +118,6 @@ class InsightsApi:
     async def get_email_insights_with_http_info(
         self,
         email: StrictStr,
-        price: Annotated[Optional[StrictInt], Field(description="The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -141,12 +134,10 @@ class InsightsApi:
     ) -> ApiResponse[InsightsResponse]:
         """Find the pages and platforms that show an email
 
-        Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
 
         :param email: (required)
         :type email: str
-        :param price: The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.
-        :type price: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -171,7 +162,6 @@ class InsightsApi:
 
         _param = self._get_email_insights_serialize(
             email=email,
-            price=price,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -205,7 +195,6 @@ class InsightsApi:
     async def get_email_insights_without_preload_content(
         self,
         email: StrictStr,
-        price: Annotated[Optional[StrictInt], Field(description="The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -222,12 +211,10 @@ class InsightsApi:
     ) -> RESTResponseType:
         """Find the pages and platforms that show an email
 
-        Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
 
         :param email: (required)
         :type email: str
-        :param price: The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.
-        :type price: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -252,7 +239,6 @@ class InsightsApi:
 
         _param = self._get_email_insights_serialize(
             email=email,
-            price=price,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -282,7 +268,6 @@ class InsightsApi:
     def get_email_insights_sync(
         self,
         email: StrictStr,
-        price: Annotated[Optional[StrictInt], Field(description="The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -305,7 +290,6 @@ class InsightsApi:
         return run_sync(
             self.get_email_insights(
                 email=email,
-                price=price,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -319,7 +303,6 @@ class InsightsApi:
     def get_email_insights_sync_with_http_info(
         self,
         email: StrictStr,
-        price: Annotated[Optional[StrictInt], Field(description="The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -342,7 +325,6 @@ class InsightsApi:
         return run_sync(
             self.get_email_insights_with_http_info(
                 email=email,
-                price=price,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -356,7 +338,6 @@ class InsightsApi:
     def get_email_insights_sync_without_preload_content(
         self,
         email: StrictStr,
-        price: Annotated[Optional[StrictInt], Field(description="The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key.")] = None,
         _retry: Any = None,
         _request_timeout: Union[
             None,
@@ -379,7 +360,6 @@ class InsightsApi:
         return run_sync(
             self.get_email_insights_without_preload_content(
                 email=email,
-                price=price,
                 _retry=_retry, _request_timeout=_request_timeout,
                 _request_auth=_request_auth,
                 _content_type=_content_type,
@@ -392,7 +372,6 @@ class InsightsApi:
     def _get_email_insights_serialize(
         self,
         email,
-        price,
         _request_auth,
         _content_type,
         _headers,
@@ -417,10 +396,6 @@ class InsightsApi:
         if email is not None:
             _path_params['email'] = email
         # process the query parameters
-        if price is not None:
-            
-            _query_params.append(('price', price))
-            
         # process the header parameters
         # process the form parameters
         # process the body parameter
