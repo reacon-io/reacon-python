@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "family": "python",
-  "packageVersion": "12.0.0b2",
-  "canonicalVersion": "12.0.0-beta.2",
+  "packageVersion": "12.0.0b3",
+  "canonicalVersion": "12.0.0-beta.3",
   "image": "python@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
-  "contractSha256": "f5f849d8670bdabebce811932df19ae22a546b1b8d3a6d5616fa655ae500163f",
+  "contractSha256": "9a3b795bf64c324ecdc9c5c4b539498e91dc4cded32f9be19faa4e61b4e2eea8",
   "recordingIndexSha256": "063ea925b10d8c658ad6438e472ac62d1ffa0519b848cfa00f1a13e2d2906279",
   "recordedScenarios": 242,
   "files": {

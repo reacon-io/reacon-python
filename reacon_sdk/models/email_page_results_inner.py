@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from reacon_sdk.models.email_page_results_inner_sources_inner import EmailPageResultsInnerSourcesInner
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -42,10 +43,12 @@ class EmailPageResultsInner(BaseModel):
     position: Optional[StrictStr] = None
     revealed: StrictBool
     score: Union[StrictFloat, StrictInt]
+    sources: Optional[List[EmailPageResultsInnerSourcesInner]] = Field(default=None, description="Always an empty list. Use listEmailMentions for the sources.")
+    sources_next_cursor: Optional[StrictStr] = Field(default=None, description="Always null.", alias="sourcesNextCursor")
     status: StrictStr = Field(description="Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.")
     updated_at: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "revealed", "score", "status", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +92,12 @@ class EmailPageResultsInner(BaseModel):
             exclude_none=True,
             exclude_unset=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in sources (list)
+        _items = []
+        if self.sources:
+            for _item_sources in self.sources:
+                _items.append(_item_sources.to_dict() if _item_sources is not None else None)
+            _dict['sources'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -134,6 +143,11 @@ class EmailPageResultsInner(BaseModel):
         if self.position is None and "position" in self.model_fields_set:
             _dict['position'] = None
 
+        # set to None if sources_next_cursor (nullable) is None
+        # and model_fields_set contains the field
+        if self.sources_next_cursor is None and "sources_next_cursor" in self.model_fields_set:
+            _dict['sourcesNextCursor'] = None
+
         return _dict
 
     @classmethod
@@ -161,6 +175,8 @@ class EmailPageResultsInner(BaseModel):
             "position": obj.get("position"),
             "revealed": obj.get("revealed"),
             "score": obj.get("score"),
+            "sources": [EmailPageResultsInnerSourcesInner.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None,
+            "sourcesNextCursor": obj.get("sourcesNextCursor"),
             "status": obj.get("status"),
             "updated_at": obj.get("updated_at")
         }

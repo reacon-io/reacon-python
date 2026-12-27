@@ -99,8 +99,8 @@ reacon_sdk/models/email_not_found_error.py
 reacon_sdk/models/email_not_found_error_error.py
 reacon_sdk/models/email_page.py
 reacon_sdk/models/email_page_results_inner.py
+reacon_sdk/models/email_page_results_inner_sources_inner.py
 reacon_sdk/models/email_reveal_response.py
-reacon_sdk/models/email_reveal_response_mentions_inner.py
 reacon_sdk/models/email_reveal_response_profile.py
 reacon_sdk/models/excel_workbook_inspection_response.py
 reacon_sdk/models/excel_workbook_inspection_response_inspection.py
@@ -143,7 +143,6 @@ reacon_sdk/models/insight_role.py
 reacon_sdk/models/insight_social_profile.py
 reacon_sdk/models/insight_source.py
 reacon_sdk/models/insight_started_event.py
-reacon_sdk/models/insights_required_error.py
 reacon_sdk/models/insights_response.py
 reacon_sdk/models/inspect_coda_table_request.py
 reacon_sdk/models/inspect_excel_workbook_request.py
