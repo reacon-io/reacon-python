@@ -18,7 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from reacon_sdk.models.insight_platform_account import InsightPlatformAccount
+from reacon_sdk.models.insight_platform_group import InsightPlatformGroup
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,11 +29,13 @@ class InsightPlatformDetectedEvent(BaseModel):
     """
     InsightPlatformDetectedEvent
     """ # noqa: E501
+    account: Optional[InsightPlatformAccount] = None
     email: StrictStr
+    group: Optional[InsightPlatformGroup] = None
     kind: StrictStr = Field(description="Known values: platform_detected. Clients preserve future values.")
     platform: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["email", "kind", "platform"]
+    __properties: ClassVar[List[str]] = ["account", "email", "group", "kind", "platform"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +79,12 @@ class InsightPlatformDetectedEvent(BaseModel):
             exclude_none=True,
             exclude_unset=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of account
+        if self.account:
+            _dict['account'] = self.account.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of group
+        if self.group:
+            _dict['group'] = self.group.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -92,7 +102,9 @@ class InsightPlatformDetectedEvent(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "account": InsightPlatformAccount.from_dict(obj["account"]) if obj.get("account") is not None else None,
             "email": obj.get("email"),
+            "group": InsightPlatformGroup.from_dict(obj["group"]) if obj.get("group") is not None else None,
             "kind": obj.get("kind"),
             "platform": obj.get("platform")
         }

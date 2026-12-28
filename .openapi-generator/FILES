@@ -119,6 +119,7 @@ reacon_sdk/models/hub_spot_configuration_options_response_options.py
 reacon_sdk/models/hub_spot_configuration_options_response_options_owners_inner.py
 reacon_sdk/models/hub_spot_configuration_options_response_options_pipelines_inner.py
 reacon_sdk/models/hub_spot_configuration_options_response_options_pipelines_inner_stages_inner.py
+reacon_sdk/models/insight_accounts.py
 reacon_sdk/models/insight_address.py
 reacon_sdk/models/insight_address_entry.py
 reacon_sdk/models/insight_attribute.py
@@ -126,6 +127,7 @@ reacon_sdk/models/insight_error_event.py
 reacon_sdk/models/insight_evidence.py
 reacon_sdk/models/insight_final_event.py
 reacon_sdk/models/insight_geo.py
+reacon_sdk/models/insight_icon_crop.py
 reacon_sdk/models/insight_identifier.py
 reacon_sdk/models/insight_jurisdiction.py
 reacon_sdk/models/insight_mention.py
@@ -135,7 +137,9 @@ reacon_sdk/models/insight_mention_insight_event.py
 reacon_sdk/models/insight_office.py
 reacon_sdk/models/insight_organization.py
 reacon_sdk/models/insight_phone.py
+reacon_sdk/models/insight_platform_account.py
 reacon_sdk/models/insight_platform_detected_event.py
+reacon_sdk/models/insight_platform_group.py
 reacon_sdk/models/insight_platform_progress_event.py
 reacon_sdk/models/insight_platform_scan.py
 reacon_sdk/models/insight_platform_scan_event.py

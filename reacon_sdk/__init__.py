@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "13.0.0b1"
+__version__ = "14.0.0b1"
 
 # Define package exports
 __all__ = [
@@ -133,6 +133,7 @@ __all__ = [
     "HubSpotConfigurationOptionsResponseOptionsOwnersInner",
     "HubSpotConfigurationOptionsResponseOptionsPipelinesInner",
     "HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner",
+    "InsightAccounts",
     "InsightAddress",
     "InsightAddressEntry",
     "InsightAttribute",
@@ -140,6 +141,7 @@ __all__ = [
     "InsightEvidence",
     "InsightFinalEvent",
     "InsightGeo",
+    "InsightIconCrop",
     "InsightIdentifier",
     "InsightJurisdiction",
     "InsightMention",
@@ -149,7 +151,9 @@ __all__ = [
     "InsightOffice",
     "InsightOrganization",
     "InsightPhone",
+    "InsightPlatformAccount",
     "InsightPlatformDetectedEvent",
+    "InsightPlatformGroup",
     "InsightPlatformProgressEvent",
     "InsightPlatformScan",
     "InsightPlatformScanEvent",
@@ -809,6 +813,7 @@ from reacon_sdk.models.hub_spot_configuration_options_response_options import Hu
 from reacon_sdk.models.hub_spot_configuration_options_response_options_owners_inner import HubSpotConfigurationOptionsResponseOptionsOwnersInner as HubSpotConfigurationOptionsResponseOptionsOwnersInner
 from reacon_sdk.models.hub_spot_configuration_options_response_options_pipelines_inner import HubSpotConfigurationOptionsResponseOptionsPipelinesInner as HubSpotConfigurationOptionsResponseOptionsPipelinesInner
 from reacon_sdk.models.hub_spot_configuration_options_response_options_pipelines_inner_stages_inner import HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner as HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner
+from reacon_sdk.models.insight_accounts import InsightAccounts as InsightAccounts
 from reacon_sdk.models.insight_address import InsightAddress as InsightAddress
 from reacon_sdk.models.insight_address_entry import InsightAddressEntry as InsightAddressEntry
 from reacon_sdk.models.insight_attribute import InsightAttribute as InsightAttribute
@@ -816,6 +821,7 @@ from reacon_sdk.models.insight_error_event import InsightErrorEvent as InsightEr
 from reacon_sdk.models.insight_evidence import InsightEvidence as InsightEvidence
 from reacon_sdk.models.insight_final_event import InsightFinalEvent as InsightFinalEvent
 from reacon_sdk.models.insight_geo import InsightGeo as InsightGeo
+from reacon_sdk.models.insight_icon_crop import InsightIconCrop as InsightIconCrop
 from reacon_sdk.models.insight_identifier import InsightIdentifier as InsightIdentifier
 from reacon_sdk.models.insight_jurisdiction import InsightJurisdiction as InsightJurisdiction
 from reacon_sdk.models.insight_mention import InsightMention as InsightMention
@@ -825,7 +831,9 @@ from reacon_sdk.models.insight_mention_insight_event import InsightMentionInsigh
 from reacon_sdk.models.insight_office import InsightOffice as InsightOffice
 from reacon_sdk.models.insight_organization import InsightOrganization as InsightOrganization
 from reacon_sdk.models.insight_phone import InsightPhone as InsightPhone
+from reacon_sdk.models.insight_platform_account import InsightPlatformAccount as InsightPlatformAccount
 from reacon_sdk.models.insight_platform_detected_event import InsightPlatformDetectedEvent as InsightPlatformDetectedEvent
+from reacon_sdk.models.insight_platform_group import InsightPlatformGroup as InsightPlatformGroup
 from reacon_sdk.models.insight_platform_progress_event import InsightPlatformProgressEvent as InsightPlatformProgressEvent
 from reacon_sdk.models.insight_platform_scan import InsightPlatformScan as InsightPlatformScan
 from reacon_sdk.models.insight_platform_scan_event import InsightPlatformScanEvent as InsightPlatformScanEvent

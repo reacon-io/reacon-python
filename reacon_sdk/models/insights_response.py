@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from reacon_sdk.models.insight_accounts import InsightAccounts
 from reacon_sdk.models.insight_mention import InsightMention
 from reacon_sdk.models.insight_platform_scan import InsightPlatformScan
 from typing import Optional, Set
@@ -29,12 +30,13 @@ class InsightsResponse(BaseModel):
     """
     InsightsResponse
     """ # noqa: E501
+    accounts: Optional[InsightAccounts] = None
     email: StrictStr
     mentions: List[InsightMention]
     platforms: List[StrictStr]
     platform_scan: InsightPlatformScan = Field(alias="platformScan")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["email", "mentions", "platforms", "platformScan"]
+    __properties: ClassVar[List[str]] = ["accounts", "email", "mentions", "platforms", "platformScan"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +80,9 @@ class InsightsResponse(BaseModel):
             exclude_none=True,
             exclude_unset=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of accounts
+        if self.accounts:
+            _dict['accounts'] = self.accounts.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in mentions (list)
         _items = []
         if self.mentions:
@@ -104,6 +109,7 @@ class InsightsResponse(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "accounts": InsightAccounts.from_dict(obj["accounts"]) if obj.get("accounts") is not None else None,
             "email": obj.get("email"),
             "mentions": [InsightMention.from_dict(_item) for _item in obj["mentions"]] if obj.get("mentions") is not None else None,
             "platforms": obj.get("platforms"),
