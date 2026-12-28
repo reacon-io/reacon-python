@@ -19,7 +19,8 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,12 +31,13 @@ class ProductUsageTransaction(BaseModel):
     ProductUsageTransaction
     """ # noqa: E501
     amount: StrictInt
+    amount_exact: Optional[Union[Annotated[float, Field(multiple_of=0.5, strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="The amount in halves of a credit; amount rounds it away from zero.", alias="amountExact")
     description: Optional[StrictStr]
     id: UUID
     occurred_at: datetime = Field(alias="occurredAt")
     type: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["amount", "description", "id", "occurredAt", "type"]
+    __properties: ClassVar[List[str]] = ["amount", "amountExact", "description", "id", "occurredAt", "type"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -102,6 +104,7 @@ class ProductUsageTransaction(BaseModel):
 
         _data = {
             "amount": obj.get("amount"),
+            "amountExact": obj.get("amountExact"),
             "description": obj.get("description"),
             "id": obj.get("id"),
             "occurredAt": obj.get("occurredAt"),

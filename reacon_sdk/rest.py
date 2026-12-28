@@ -125,7 +125,10 @@ class RESTClientObject:
             )
 
         post_params = post_params or {}
-        headers = headers or {}
+        headers = {
+            ("Content-Type" if name.lower() == "content-type" else name): value
+            for name, value in (headers or {}).items()
+        }
 
         if 'Content-Type' not in headers:
             headers['Content-Type'] = 'application/json'
