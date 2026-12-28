@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,12 +30,13 @@ class ProductAccountInfoOutput(BaseModel):
     ProductAccountInfoOutput
     """ # noqa: E501
     credits_available: StrictInt = Field(alias="creditsAvailable")
+    credits_available_exact: Optional[Union[Annotated[float, Field(multiple_of=0.5, strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Credits left in halves of a credit; creditsAvailable rounds it down.", alias="creditsAvailableExact")
     id: UUID
     name: StrictStr
     plan: Optional[StrictStr]
     type: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["creditsAvailable", "id", "name", "plan", "type"]
+    __properties: ClassVar[List[str]] = ["creditsAvailable", "creditsAvailableExact", "id", "name", "plan", "type"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +103,7 @@ class ProductAccountInfoOutput(BaseModel):
 
         _data = {
             "creditsAvailable": obj.get("creditsAvailable"),
+            "creditsAvailableExact": obj.get("creditsAvailableExact"),
             "id": obj.get("id"),
             "name": obj.get("name"),
             "plan": obj.get("plan"),

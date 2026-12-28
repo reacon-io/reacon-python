@@ -24,7 +24,9 @@ import httpx
 from reacon_sdk import ApiClient, Configuration
 from reacon_sdk.api.domains_api import DomainsApi
 from reacon_sdk.api.emails_api import EmailsApi
+from reacon_sdk.api.leads_api import LeadsApi
 from reacon_sdk.exceptions import ApiException
+from reacon_sdk.models.create_lead_request import CreateLeadRequest
 from reacon_sdk.sync_helper import run_sync
 import reacon_sdk
 
@@ -156,6 +158,21 @@ class HttpTests(unittest.IsolatedAsyncioTestCase):
     async def test_json_auth_and_model(self):
         self.assertEqual((await self.counts()).to_dict(), wire)
         self.assertEqual(observations[-1], {"scenario": "success", "method": "GET", "path": "/v1/domains/example.invalid/counts", "key": "synthetic-key"})
+
+    async def test_json_body_sends_one_content_type(self):
+        sent = []
+        def answer(request):
+            sent.append((request.headers.get_list("content-type"), json.loads(request.content)))
+            return httpx.Response(415, json={"error": "stop here", "code": "TEST"})
+        http = httpx.AsyncClient(transport=httpx.MockTransport(answer))
+        api = LeadsApi(ApiClient(Configuration(api_key={"ApiKey": "synthetic-key"}), http_client=http))
+        try:
+            with self.assertRaises(ApiException):
+                await self.invoke(api, "create_lead", team_id="00000000-0000-4000-8000-000000000000",
+                    create_lead_request=CreateLeadRequest(email="one@example.invalid"))
+        finally:
+            await http.aclose()
+        self.assertEqual(sent, [(["application/json"], {"email": "one@example.invalid"})])
 
     async def test_default_and_override_deadlines(self):
         with self.assertRaises(reacon_sdk.ReaconRequestTimeoutError):

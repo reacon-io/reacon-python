@@ -19,7 +19,8 @@ import json
 
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,11 +30,13 @@ class ProductUsageOutput(BaseModel):
     ProductUsageOutput
     """ # noqa: E501
     credits_available: StrictInt = Field(alias="creditsAvailable")
+    credits_available_exact: Optional[Union[Annotated[float, Field(multiple_of=0.5, strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Credits left in halves of a credit; creditsAvailable rounds it down.", alias="creditsAvailableExact")
     credits_used: StrictInt = Field(alias="creditsUsed")
+    credits_used_exact: Optional[Union[Annotated[float, Field(multiple_of=0.5, strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Credits used in halves of a credit; creditsUsed rounds it up.", alias="creditsUsedExact")
     next_expiration: Optional[datetime] = Field(alias="nextExpiration")
     requests: StrictInt
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["creditsAvailable", "creditsUsed", "nextExpiration", "requests"]
+    __properties: ClassVar[List[str]] = ["creditsAvailable", "creditsAvailableExact", "creditsUsed", "creditsUsedExact", "nextExpiration", "requests"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,7 +103,9 @@ class ProductUsageOutput(BaseModel):
 
         _data = {
             "creditsAvailable": obj.get("creditsAvailable"),
+            "creditsAvailableExact": obj.get("creditsAvailableExact"),
             "creditsUsed": obj.get("creditsUsed"),
+            "creditsUsedExact": obj.get("creditsUsedExact"),
             "nextExpiration": obj.get("nextExpiration"),
             "requests": obj.get("requests")
         }
