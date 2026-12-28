@@ -19,7 +19,7 @@ from setuptools import setup, find_packages  # noqa: H301
 # prerequisite: setuptools
 # http://pypi.python.org/pypi/setuptools
 NAME = "reacon-sdk"
-VERSION = "12.0.0b3"
+VERSION = "12.0.0b4"
 PYTHON_REQUIRES = ">= 3.10"
 REQUIRES = [
     "httpx-sse == 0.4.3",

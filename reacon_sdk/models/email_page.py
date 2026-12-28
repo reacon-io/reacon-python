@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from reacon_sdk.models.email_page_results_inner import EmailPageResultsInner
 from typing import Optional, Set
@@ -28,10 +28,12 @@ class EmailPage(BaseModel):
     """
     EmailPage
     """ # noqa: E501
+    limited_by_plan: Optional[StrictBool] = Field(default=None, description="True when the page ends where the free plan does and there are more emails.", alias="limitedByPlan")
     next_cursor: Optional[StrictStr] = Field(alias="nextCursor")
     results: List[EmailPageResultsInner]
+    total: Optional[StrictInt] = Field(default=None, description="Every email known at the domain, whatever this page shows.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["nextCursor", "results"]
+    __properties: ClassVar[List[str]] = ["limitedByPlan", "nextCursor", "results", "total"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,8 +105,10 @@ class EmailPage(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "limitedByPlan": obj.get("limitedByPlan"),
             "nextCursor": obj.get("nextCursor"),
-            "results": [EmailPageResultsInner.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None
+            "results": [EmailPageResultsInner.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None,
+            "total": obj.get("total")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
         # store additional fields in additional_properties

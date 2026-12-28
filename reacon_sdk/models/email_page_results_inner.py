@@ -40,7 +40,9 @@ class EmailPageResultsInner(BaseModel):
     last_name: Optional[StrictStr] = None
     last_seen: StrictStr
     linkedin: Optional[StrictStr] = None
+    linkedin_known: Optional[StrictBool] = None
     position: Optional[StrictStr] = None
+    position_known: Optional[StrictBool] = None
     revealed: StrictBool
     score: Union[StrictFloat, StrictInt]
     sources: Optional[List[EmailPageResultsInnerSourcesInner]] = Field(default=None, description="Always an empty list. Use listEmailMentions for the sources.")
@@ -48,7 +50,7 @@ class EmailPageResultsInner(BaseModel):
     status: StrictStr = Field(description="Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.")
     updated_at: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -172,7 +174,9 @@ class EmailPageResultsInner(BaseModel):
             "last_name": obj.get("last_name"),
             "last_seen": obj.get("last_seen"),
             "linkedin": obj.get("linkedin"),
+            "linkedin_known": obj.get("linkedin_known"),
             "position": obj.get("position"),
+            "position_known": obj.get("position_known"),
             "revealed": obj.get("revealed"),
             "score": obj.get("score"),
             "sources": [EmailPageResultsInnerSourcesInner.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None,
