@@ -12,6 +12,7 @@ from httpx_sse import aconnect_sse
 from pydantic import ValidationError
 from .api_client import ApiClient
 from .configuration import Configuration
+from .http_policy import DEFAULT_TIMEOUT
 from .api.domains_api import DomainsApi
 from .api.emails_api import EmailsApi
 from .api.leads_api import LeadsApi
@@ -59,7 +60,7 @@ class AsyncReacon:
     JSON methods use generated resource clients. Streaming uses the same HTTPX
     pool, TLS configuration and connection limits without response buffering.
     """
-    def __init__(self, api_key: str, *, http_client: httpx.AsyncClient | None = None, request_timeout: float = 30.0, safe_retries=None):
+    def __init__(self, api_key: str, *, http_client: httpx.AsyncClient | None = None, request_timeout: float = DEFAULT_TIMEOUT, safe_retries=None):
         if not api_key:
             raise ValueError('api_key is required')
         from .http_policy import positive_seconds

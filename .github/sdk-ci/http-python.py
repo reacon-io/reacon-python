@@ -172,6 +172,35 @@ class HttpTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(caught.exception.phase, "total")
         self.assertLess(time.monotonic() - started, 0.8)
 
+    async def test_insights_wait_90_seconds_unless_the_caller_set_a_limit(self):
+        from reacon_sdk.api.insights_api import InsightsApi
+        limits = []
+
+        def answer(request):
+            # Also what the gateway answers after 75 seconds.
+            limits.append(request.extensions["timeout"]["read"])
+            return httpx.Response(504, headers={"content-type": "text/plain"}, text="upstream request timeout")
+
+        async def limit(api=InsightsApi, options={}, **call):
+            async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as http:
+                client = ApiClient(Configuration(api_key={"ApiKey": "synthetic-key"}, **options), http_client=http)
+                with self.assertRaises(ApiException) as caught:
+                    if api is InsightsApi:
+                        await api(client).get_email_insights(email="a@example.invalid", **call)
+                    else:
+                        await api(client).get_domain_counts(domain="example.invalid", **call)
+                self.assertEqual(caught.exception.status, 504)
+            return limits.pop()
+
+        self.assertEqual(await limit(), 90)
+        self.assertEqual(await limit(options={"request_timeout": 30.0}), 30)
+        self.assertEqual(await limit(_request_timeout=5), 5)
+        self.assertEqual(await limit(DomainsApi), 30)
+        async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as http, reacon_sdk.AsyncReacon("synthetic-key", http_client=http) as facade:
+            with self.assertRaises(ApiException):
+                await InsightsApi(facade._generated).get_email_insights(email="a@example.invalid")
+        self.assertEqual(limits.pop(), 90)
+
     async def test_timeout_tuple_is_refused(self):
         with self.assertRaises(ValueError):
             await self.counts(self.client("slow-success", 0.05), _request_timeout=(0.2, 0.2))

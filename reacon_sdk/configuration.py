@@ -19,6 +19,8 @@ import sys
 from typing import Any, ClassVar, Dict, List, Literal, Optional, TypedDict, Union
 from typing_extensions import NotRequired, Self
 
+from reacon_sdk.http_policy import DEFAULT_TIMEOUT
+
 
 
 JSON_SCHEMA_VALIDATION_KEYWORDS = {
@@ -230,14 +232,14 @@ conf = reacon_sdk.Configuration(
         date_format: str="%Y-%m-%d",
         *,
         debug: Optional[bool] = None,
-        request_timeout: float = 30.0,
+        request_timeout: float = DEFAULT_TIMEOUT,
         safe_retries=None,
     ) -> None:
         """Constructor
         """
         self.safe_retries = safe_retries
         self.request_timeout = request_timeout
-        """Total JSON/CSV network deadline in seconds, including body reads."""
+        """Total JSON/CSV network deadline in seconds, including body reads. 30, and 90 for get_email_insights."""
         self._base_path = "https://api.reacon.io"
         """Default Base url
         """
@@ -565,7 +567,7 @@ conf = reacon_sdk.Configuration(
                "OS: {env}\n"\
                "Python Version: {pyversion}\n"\
                "Version of the API: 0.1.0\n"\
-               "SDK Package Version: 12.0.0b3".\
+               "SDK Package Version: 12.0.0b4".\
                format(env=sys.platform, pyversion=sys.version)
 
     def get_host_settings(self) -> List[HostSetting]:

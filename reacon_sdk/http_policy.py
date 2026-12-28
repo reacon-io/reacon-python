@@ -62,7 +62,7 @@ def error_code(body: Any) -> str | None:
 def positive_seconds(value) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
         raise ValueError("Request timeout must be a finite positive number of seconds")
-    return float(value)
+    return value if isinstance(value, DefaultSeconds) else float(value)
 
 
 class ReaconRetryPolicyError(ValueError):
@@ -98,9 +98,21 @@ def retry_after_seconds(value):
         return 0.0
 
 
+class DefaultSeconds(float):
+    """The limit when the caller set none."""
+
+
+DEFAULT_TIMEOUT = DefaultSeconds(30.0)
+# A Web insights search can take about 50 seconds; every other call keeps 30.
+INSIGHTS_PATH = re.compile(r"/v1/insights/[^/]+")
+INSIGHTS_TIMEOUT = 90.0
+
+
 async def request_with_policy(client: httpx.AsyncClient, args: dict, override, default_timeout: float,
                               retry=None, default_retry=None) -> httpx.Response:
     total = positive_seconds(default_timeout)
+    if isinstance(default_timeout, DefaultSeconds) and INSIGHTS_PATH.fullmatch(urlsplit(str(args["url"])).path):
+        total = INSIGHTS_TIMEOUT
     if isinstance(override, tuple):
         raise ValueError("Pass _request_timeout as seconds; (connect, read) tuples are not supported")
     total = positive_seconds(override) if override is not None else total
