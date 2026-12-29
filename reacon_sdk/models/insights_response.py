@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from reacon_sdk.models.insight_accounts import InsightAccounts
@@ -32,11 +33,12 @@ class InsightsResponse(BaseModel):
     """ # noqa: E501
     accounts: Optional[InsightAccounts] = None
     email: StrictStr
+    fetched_at: Optional[datetime] = Field(default=None, description="Since when your team has this result (UTC). Present only when you ask again for an email your team already has.", alias="fetchedAt")
     mentions: List[InsightMention]
     platforms: List[StrictStr]
     platform_scan: InsightPlatformScan = Field(alias="platformScan")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["accounts", "email", "mentions", "platforms", "platformScan"]
+    __properties: ClassVar[List[str]] = ["accounts", "email", "fetchedAt", "mentions", "platforms", "platformScan"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -111,6 +113,7 @@ class InsightsResponse(BaseModel):
         _data = {
             "accounts": InsightAccounts.from_dict(obj["accounts"]) if obj.get("accounts") is not None else None,
             "email": obj.get("email"),
+            "fetchedAt": obj.get("fetchedAt"),
             "mentions": [InsightMention.from_dict(_item) for _item in obj["mentions"]] if obj.get("mentions") is not None else None,
             "platforms": obj.get("platforms"),
             "platformScan": InsightPlatformScan.from_dict(obj["platformScan"]) if obj.get("platformScan") is not None else None
