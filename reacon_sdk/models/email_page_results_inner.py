@@ -48,7 +48,7 @@ class EmailPageResultsInner(BaseModel):
     sources: Optional[List[EmailPageResultsInnerSourcesInner]] = Field(default=None, description="Always an empty list. Use listEmailMentions for the sources.")
     sources_next_cursor: Optional[StrictStr] = Field(default=None, description="Always null.", alias="sourcesNextCursor")
     status: StrictStr = Field(description="Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.")
-    updated_at: Optional[StrictStr]
+    updated_at: StrictStr
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"]
 
@@ -149,11 +149,6 @@ class EmailPageResultsInner(BaseModel):
         # and model_fields_set contains the field
         if self.sources_next_cursor is None and "sources_next_cursor" in self.model_fields_set:
             _dict['sourcesNextCursor'] = None
-
-        # set to None if updated_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.updated_at is None and "updated_at" in self.model_fields_set:
-            _dict['updated_at'] = None
 
         return _dict
 
