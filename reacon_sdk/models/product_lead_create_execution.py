@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from uuid import UUID
-from reacon_sdk.models.product_lead_with_attributes import ProductLeadWithAttributes
+from reacon_sdk.models.product_created_lead import ProductCreatedLead
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class ProductLeadCreateExecution(BaseModel):
     ProductLeadCreateExecution
     """ # noqa: E501
     execution_id: UUID = Field(alias="executionId")
-    output: ProductLeadWithAttributes
+    output: ProductCreatedLead
     replay: StrictBool
     tool: StrictStr
     additional_properties: Dict[str, Any] = {}
@@ -106,7 +106,7 @@ class ProductLeadCreateExecution(BaseModel):
 
         _data = {
             "executionId": obj.get("executionId"),
-            "output": ProductLeadWithAttributes.from_dict(obj["output"]) if obj.get("output") is not None else None,
+            "output": ProductCreatedLead.from_dict(obj["output"]) if obj.get("output") is not None else None,
             "replay": obj.get("replay"),
             "tool": obj.get("tool")
         }

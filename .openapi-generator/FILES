@@ -520,6 +520,7 @@ reacon_sdk/models/product_connected_app_push_input.py
 reacon_sdk/models/product_connected_app_push_output.py
 reacon_sdk/models/product_connected_apps_execution.py
 reacon_sdk/models/product_connected_apps_output.py
+reacon_sdk/models/product_created_lead.py
 reacon_sdk/models/product_custom_attribute.py
 reacon_sdk/models/product_custom_attribute_create_execution.py
 reacon_sdk/models/product_custom_attribute_create_input.py

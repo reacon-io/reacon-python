@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from reacon_sdk.models.company_list_results_inner_addresses_inner import CompanyListResultsInnerAddressesInner
 from reacon_sdk.models.update_lead_request_company import UpdateLeadRequestCompany
 from reacon_sdk.models.update_lead_request_person import UpdateLeadRequestPerson
@@ -33,6 +34,7 @@ class UpdateLeadRequest(BaseModel):
     company: Optional[UpdateLeadRequestCompany] = None
     company_addresses: Optional[List[CompanyListResultsInnerAddressesInner]] = None
     company_founded_on: Optional[StrictStr] = None
+    company_id: Optional[UUID] = Field(default=None, description="A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.")
     company_industry: Optional[StrictStr] = None
     company_linkedin: Optional[StrictStr] = None
     company_location: Optional[StrictStr] = None
@@ -51,7 +53,7 @@ class UpdateLeadRequest(BaseModel):
     person_position: Optional[StrictStr] = None
     person_twitter: Optional[StrictStr] = None
     tags: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["company", "company_addresses", "company_founded_on", "company_industry", "company_linkedin", "company_location", "company_name", "company_number_of_employees", "company_stock", "company_twitter", "company_type", "company_website", "person", "person_first_name", "person_last_name", "person_lead_location", "person_linkedin", "person_phone_number", "person_position", "person_twitter", "tags"]
+    __properties: ClassVar[List[str]] = ["company", "company_addresses", "company_founded_on", "company_id", "company_industry", "company_linkedin", "company_location", "company_name", "company_number_of_employees", "company_stock", "company_twitter", "company_type", "company_website", "person", "person_first_name", "person_last_name", "person_lead_location", "person_linkedin", "person_phone_number", "person_position", "person_twitter", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -114,6 +116,11 @@ class UpdateLeadRequest(BaseModel):
         # and model_fields_set contains the field
         if self.company_founded_on is None and "company_founded_on" in self.model_fields_set:
             _dict['company_founded_on'] = None
+
+        # set to None if company_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.company_id is None and "company_id" in self.model_fields_set:
+            _dict['company_id'] = None
 
         # set to None if company_industry (nullable) is None
         # and model_fields_set contains the field
@@ -215,6 +222,7 @@ class UpdateLeadRequest(BaseModel):
             "company": UpdateLeadRequestCompany.from_dict(obj["company"]) if obj.get("company") is not None else None,
             "company_addresses": [CompanyListResultsInnerAddressesInner.from_dict(_item) for _item in obj["company_addresses"]] if obj.get("company_addresses") is not None else None,
             "company_founded_on": obj.get("company_founded_on"),
+            "company_id": obj.get("company_id"),
             "company_industry": obj.get("company_industry"),
             "company_linkedin": obj.get("company_linkedin"),
             "company_location": obj.get("company_location"),

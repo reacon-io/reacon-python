@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "14.0.0b1"
+__version__ = "15.0.0b1"
 
 # Define package exports
 __all__ = [
@@ -534,6 +534,7 @@ __all__ = [
     "ProductConnectedAppPushOutput",
     "ProductConnectedAppsExecution",
     "ProductConnectedAppsOutput",
+    "ProductCreatedLead",
     "ProductCustomAttribute",
     "ProductCustomAttributeCreateExecution",
     "ProductCustomAttributeCreateInput",
@@ -1214,6 +1215,7 @@ from reacon_sdk.models.product_connected_app_push_input import ProductConnectedA
 from reacon_sdk.models.product_connected_app_push_output import ProductConnectedAppPushOutput as ProductConnectedAppPushOutput
 from reacon_sdk.models.product_connected_apps_execution import ProductConnectedAppsExecution as ProductConnectedAppsExecution
 from reacon_sdk.models.product_connected_apps_output import ProductConnectedAppsOutput as ProductConnectedAppsOutput
+from reacon_sdk.models.product_created_lead import ProductCreatedLead as ProductCreatedLead
 from reacon_sdk.models.product_custom_attribute import ProductCustomAttribute as ProductCustomAttribute
 from reacon_sdk.models.product_custom_attribute_create_execution import ProductCustomAttributeCreateExecution as ProductCustomAttributeCreateExecution
 from reacon_sdk.models.product_custom_attribute_create_input import ProductCustomAttributeCreateInput as ProductCustomAttributeCreateInput

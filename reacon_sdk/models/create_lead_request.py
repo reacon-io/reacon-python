@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from reacon_sdk.models.create_lead_request_company import CreateLeadRequestCompany
 from reacon_sdk.models.create_lead_request_person import CreateLeadRequestPerson
 from typing import Optional, Set
@@ -30,10 +31,11 @@ class CreateLeadRequest(BaseModel):
     CreateLeadRequest
     """ # noqa: E501
     company: Optional[CreateLeadRequestCompany] = None
+    company_id: Optional[UUID] = Field(default=None, description="A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.")
     email: StrictStr
     person: Optional[CreateLeadRequestPerson] = None
     tags: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["company", "email", "person", "tags"]
+    __properties: ClassVar[List[str]] = ["company", "company_id", "email", "person", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +83,11 @@ class CreateLeadRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of person
         if self.person:
             _dict['person'] = self.person.to_dict()
+        # set to None if company_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.company_id is None and "company_id" in self.model_fields_set:
+            _dict['company_id'] = None
+
         return _dict
 
     @classmethod
@@ -94,6 +101,7 @@ class CreateLeadRequest(BaseModel):
 
         _data = {
             "company": CreateLeadRequestCompany.from_dict(obj["company"]) if obj.get("company") is not None else None,
+            "company_id": obj.get("company_id"),
             "email": obj.get("email"),
             "person": CreateLeadRequestPerson.from_dict(obj["person"]) if obj.get("person") is not None else None,
             "tags": obj.get("tags")

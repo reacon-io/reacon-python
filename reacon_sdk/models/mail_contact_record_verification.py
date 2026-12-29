@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class MailContactRecordVerification(BaseModel):
     """
-    MailContactRecordVerification
+    Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
     """ # noqa: E501
     last_verified_at: Optional[datetime] = Field(alias="lastVerifiedAt")
     status: Optional[StrictStr]

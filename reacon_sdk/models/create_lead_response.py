@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from typing import Any, ClassVar, Dict, List, Optional
 from reacon_sdk.models.create_lead_response_lead import CreateLeadResponseLead
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,9 +28,10 @@ class CreateLeadResponse(BaseModel):
     """
     CreateLeadResponse
     """ # noqa: E501
+    created: Optional[StrictBool] = Field(default=None, description="false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.")
     lead: CreateLeadResponseLead
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["lead"]
+    __properties: ClassVar[List[str]] = ["created", "lead"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +95,7 @@ class CreateLeadResponse(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "created": obj.get("created"),
             "lead": CreateLeadResponseLead.from_dict(obj["lead"]) if obj.get("lead") is not None else None
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
