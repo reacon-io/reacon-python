@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from reacon_sdk.models.domain_company_context_company import DomainCompanyContextCompany
+from reacon_sdk.models.insight_accounts import InsightAccounts
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,10 +29,11 @@ class DomainCompanyContext(BaseModel):
     """
     DomainCompanyContext
     """ # noqa: E501
+    accounts: Optional[InsightAccounts] = None
     company: Optional[DomainCompanyContextCompany]
     domain: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["company", "domain"]
+    __properties: ClassVar[List[str]] = ["accounts", "company", "domain"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +77,9 @@ class DomainCompanyContext(BaseModel):
             exclude_none=True,
             exclude_unset=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of accounts
+        if self.accounts:
+            _dict['accounts'] = self.accounts.to_dict()
         # override the default output from pydantic by calling `to_dict()` of company
         if self.company:
             _dict['company'] = self.company.to_dict()
@@ -100,6 +105,7 @@ class DomainCompanyContext(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "accounts": InsightAccounts.from_dict(obj["accounts"]) if obj.get("accounts") is not None else None,
             "company": DomainCompanyContextCompany.from_dict(obj["company"]) if obj.get("company") is not None else None,
             "domain": obj.get("domain")
         }
