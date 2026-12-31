@@ -60,7 +60,7 @@ class VerificationApi:
     ) -> BatchVerificationResponse:
         """Verify a batch of email addresses
 
-        Processes email addresses sequentially. A successful HTTP 200 response contains per-item results or errors. Do not replay the whole batch when only one item fails. This operation may consume credits.
+        Checks a list of email addresses. A successful HTTP 200 response contains a result, pending or error per item, in the order sent. Items with pending have no result yet and are not charged. Send only those again. Every address counts for the limit per minute; in a longer list the addresses beyond that limit are not checked and get the item error RATE_LIMITED. Lists of up to 100 are answered in about 20 seconds, any list within a minute: an address that is not finished by then has the item error REQUEST_TIMEOUT. This operation may consume credits. An item with the error REQUEST_TIMEOUT was not finished in time: a check that has begun goes on, and is charged once when it ends with a clear answer. Send the address again to read the result; within the same calendar month (UTC) that is free. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then each item has the error PHONE_VERIFICATION_REQUIRED, and nothing is charged.
 
         :param batch_verification_request: (required)
         :type batch_verification_request: BatchVerificationRequest
@@ -100,6 +100,7 @@ class VerificationApi:
             '401': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
+            '503': "ApiError",
             'default': "ApiError",
         }
         response_data = await self.api_client.call_api(
@@ -133,7 +134,7 @@ class VerificationApi:
     ) -> ApiResponse[BatchVerificationResponse]:
         """Verify a batch of email addresses
 
-        Processes email addresses sequentially. A successful HTTP 200 response contains per-item results or errors. Do not replay the whole batch when only one item fails. This operation may consume credits.
+        Checks a list of email addresses. A successful HTTP 200 response contains a result, pending or error per item, in the order sent. Items with pending have no result yet and are not charged. Send only those again. Every address counts for the limit per minute; in a longer list the addresses beyond that limit are not checked and get the item error RATE_LIMITED. Lists of up to 100 are answered in about 20 seconds, any list within a minute: an address that is not finished by then has the item error REQUEST_TIMEOUT. This operation may consume credits. An item with the error REQUEST_TIMEOUT was not finished in time: a check that has begun goes on, and is charged once when it ends with a clear answer. Send the address again to read the result; within the same calendar month (UTC) that is free. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then each item has the error PHONE_VERIFICATION_REQUIRED, and nothing is charged.
 
         :param batch_verification_request: (required)
         :type batch_verification_request: BatchVerificationRequest
@@ -173,6 +174,7 @@ class VerificationApi:
             '401': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
+            '503': "ApiError",
             'default': "ApiError",
         }
         response_data = await self.api_client.call_api(
@@ -206,7 +208,7 @@ class VerificationApi:
     ) -> RESTResponseType:
         """Verify a batch of email addresses
 
-        Processes email addresses sequentially. A successful HTTP 200 response contains per-item results or errors. Do not replay the whole batch when only one item fails. This operation may consume credits.
+        Checks a list of email addresses. A successful HTTP 200 response contains a result, pending or error per item, in the order sent. Items with pending have no result yet and are not charged. Send only those again. Every address counts for the limit per minute; in a longer list the addresses beyond that limit are not checked and get the item error RATE_LIMITED. Lists of up to 100 are answered in about 20 seconds, any list within a minute: an address that is not finished by then has the item error REQUEST_TIMEOUT. This operation may consume credits. An item with the error REQUEST_TIMEOUT was not finished in time: a check that has begun goes on, and is charged once when it ends with a clear answer. Send the address again to read the result; within the same calendar month (UTC) that is free. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then each item has the error PHONE_VERIFICATION_REQUIRED, and nothing is charged.
 
         :param batch_verification_request: (required)
         :type batch_verification_request: BatchVerificationRequest
@@ -246,6 +248,7 @@ class VerificationApi:
             '401': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
+            '503': "ApiError",
             'default': "ApiError",
         }
         response_data = await self.api_client.call_api(
@@ -458,7 +461,7 @@ class VerificationApi:
     ) -> VerificationResponse:
         """Verify an email address
 
-        Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. Verification may consume credits and must not be automatically retried or reconnected.
+        Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds: the check goes on, and the same request sent again after that time joins it. Always look at the HTTP status: the result in a 202 is not final. It says risky and unresolved only because nothing is known yet, so do not store it. It is never charged and never saved to a lead. An address costs 1 credit at most once per team and calendar month (UTC), whoever asks. An answer that is not clear costs nothing, and neither does an address at a company whose server accepts every address. A stream ends after 45 minutes at the latest, with the error REQUEST_TIMEOUT. HTTP 429 and 503 carry Retry-After: RATE_LIMITED (at least 10 requests per second and 300 addresses per minute are accepted per API key), QUEUE_FULL, and MAILBOX_CHECKS_OFF while mailbox checks are switched off. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
 
         :param email: (required)
         :type email: str
@@ -500,12 +503,16 @@ class VerificationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VerificationResponse",
+            '202': "VerificationResponse",
             '400': "ApiError",
             '401': "ApiError",
             '402': "ApiError",
+            '403': "ApiError",
             '422': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
+            '502': "ApiError",
+            '503': "ApiError",
             '504': "ApiError",
             'default': "ApiError",
         }
@@ -542,7 +549,7 @@ class VerificationApi:
     ) -> ApiResponse[VerificationResponse]:
         """Verify an email address
 
-        Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. Verification may consume credits and must not be automatically retried or reconnected.
+        Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds: the check goes on, and the same request sent again after that time joins it. Always look at the HTTP status: the result in a 202 is not final. It says risky and unresolved only because nothing is known yet, so do not store it. It is never charged and never saved to a lead. An address costs 1 credit at most once per team and calendar month (UTC), whoever asks. An answer that is not clear costs nothing, and neither does an address at a company whose server accepts every address. A stream ends after 45 minutes at the latest, with the error REQUEST_TIMEOUT. HTTP 429 and 503 carry Retry-After: RATE_LIMITED (at least 10 requests per second and 300 addresses per minute are accepted per API key), QUEUE_FULL, and MAILBOX_CHECKS_OFF while mailbox checks are switched off. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
 
         :param email: (required)
         :type email: str
@@ -584,12 +591,16 @@ class VerificationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VerificationResponse",
+            '202': "VerificationResponse",
             '400': "ApiError",
             '401': "ApiError",
             '402': "ApiError",
+            '403': "ApiError",
             '422': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
+            '502': "ApiError",
+            '503': "ApiError",
             '504': "ApiError",
             'default': "ApiError",
         }
@@ -626,7 +637,7 @@ class VerificationApi:
     ) -> RESTResponseType:
         """Verify an email address
 
-        Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. Verification may consume credits and must not be automatically retried or reconnected.
+        Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds: the check goes on, and the same request sent again after that time joins it. Always look at the HTTP status: the result in a 202 is not final. It says risky and unresolved only because nothing is known yet, so do not store it. It is never charged and never saved to a lead. An address costs 1 credit at most once per team and calendar month (UTC), whoever asks. An answer that is not clear costs nothing, and neither does an address at a company whose server accepts every address. A stream ends after 45 minutes at the latest, with the error REQUEST_TIMEOUT. HTTP 429 and 503 carry Retry-After: RATE_LIMITED (at least 10 requests per second and 300 addresses per minute are accepted per API key), QUEUE_FULL, and MAILBOX_CHECKS_OFF while mailbox checks are switched off. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
 
         :param email: (required)
         :type email: str
@@ -668,12 +679,16 @@ class VerificationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "VerificationResponse",
+            '202': "VerificationResponse",
             '400': "ApiError",
             '401': "ApiError",
             '402': "ApiError",
+            '403': "ApiError",
             '422': "ApiError",
             '429': "ApiError",
             '500': "ApiError",
+            '502': "ApiError",
+            '503': "ApiError",
             '504': "ApiError",
             'default': "ApiError",
         }

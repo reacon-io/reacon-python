@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "15.0.0b3"
+__version__ = "16.0.0b1"
 
 # Define package exports
 __all__ = [
@@ -187,6 +187,7 @@ __all__ = [
     "IntegrationProviderListProvidersInner",
     "IntegrationProviderListProvidersInnerConnectability",
     "IntegrationProviderListProvidersInnerReadiness",
+    "LastClearResult",
     "LeadExportInner",
     "LeadExportInnerCompany",
     "LeadExportInnerPerson",
@@ -687,6 +688,7 @@ __all__ = [
     "UpdateLeadResponseLead",
     "UpdateSheetWorkflowStateRequest",
     "VerificationFinal",
+    "VerificationPending",
     "VerificationProgress",
     "VerificationResponse",
     "VerificationResult",
@@ -868,6 +870,7 @@ from reacon_sdk.models.integration_provider_list import IntegrationProviderList 
 from reacon_sdk.models.integration_provider_list_providers_inner import IntegrationProviderListProvidersInner as IntegrationProviderListProvidersInner
 from reacon_sdk.models.integration_provider_list_providers_inner_connectability import IntegrationProviderListProvidersInnerConnectability as IntegrationProviderListProvidersInnerConnectability
 from reacon_sdk.models.integration_provider_list_providers_inner_readiness import IntegrationProviderListProvidersInnerReadiness as IntegrationProviderListProvidersInnerReadiness
+from reacon_sdk.models.last_clear_result import LastClearResult as LastClearResult
 from reacon_sdk.models.lead_export_inner import LeadExportInner as LeadExportInner
 from reacon_sdk.models.lead_export_inner_company import LeadExportInnerCompany as LeadExportInnerCompany
 from reacon_sdk.models.lead_export_inner_person import LeadExportInnerPerson as LeadExportInnerPerson
@@ -1368,6 +1371,7 @@ from reacon_sdk.models.update_lead_response import UpdateLeadResponse as UpdateL
 from reacon_sdk.models.update_lead_response_lead import UpdateLeadResponseLead as UpdateLeadResponseLead
 from reacon_sdk.models.update_sheet_workflow_state_request import UpdateSheetWorkflowStateRequest as UpdateSheetWorkflowStateRequest
 from reacon_sdk.models.verification_final import VerificationFinal as VerificationFinal
+from reacon_sdk.models.verification_pending import VerificationPending as VerificationPending
 from reacon_sdk.models.verification_progress import VerificationProgress as VerificationProgress
 from reacon_sdk.models.verification_response import VerificationResponse as VerificationResponse
 from reacon_sdk.models.verification_result import VerificationResult as VerificationResult

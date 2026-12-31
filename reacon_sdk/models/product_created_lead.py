@@ -41,9 +41,10 @@ class ProductCreatedLead(BaseModel):
     position: Optional[StrictStr]
     tags: Optional[List[Optional[StrictStr]]]
     updated_at: datetime = Field(alias="updatedAt")
+    verification_checked_at: Optional[datetime] = Field(default=None, description="The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.", alias="verificationCheckedAt")
     verification_status: Optional[StrictStr] = Field(alias="verificationStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["attributes", "company", "created", "createdAt", "email", "firstName", "id", "lastName", "message", "position", "tags", "updatedAt", "verificationStatus"]
+    __properties: ClassVar[List[str]] = ["attributes", "company", "created", "createdAt", "email", "firstName", "id", "lastName", "message", "position", "tags", "updatedAt", "verificationCheckedAt", "verificationStatus"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -117,6 +118,11 @@ class ProductCreatedLead(BaseModel):
         if self.tags is None and "tags" in self.model_fields_set:
             _dict['tags'] = None
 
+        # set to None if verification_checked_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.verification_checked_at is None and "verification_checked_at" in self.model_fields_set:
+            _dict['verificationCheckedAt'] = None
+
         # set to None if verification_status (nullable) is None
         # and model_fields_set contains the field
         if self.verification_status is None and "verification_status" in self.model_fields_set:
@@ -146,6 +152,7 @@ class ProductCreatedLead(BaseModel):
             "position": obj.get("position"),
             "tags": obj.get("tags"),
             "updatedAt": obj.get("updatedAt"),
+            "verificationCheckedAt": obj.get("verificationCheckedAt"),
             "verificationStatus": obj.get("verificationStatus")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})

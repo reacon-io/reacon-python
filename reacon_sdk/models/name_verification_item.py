@@ -28,12 +28,14 @@ class NameVerificationItem(BaseModel):
     """
     NameVerificationItem
     """ # noqa: E501
-    error: Optional[StrictStr] = None
+    checked_at: Optional[datetime] = Field(default=None, alias="checkedAt")
+    email: Optional[StrictStr] = None
+    error: Optional[StrictStr] = Field(default=None, description="No longer sent: verdict unknown says that an address could not be checked.")
     id: StrictStr
     updated_at: datetime = Field(alias="updatedAt")
-    verdict: StrictStr = Field(description="Known values: deliverable, undeliverable. Clients preserve future values.")
+    verdict: StrictStr = Field(description="Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["error", "id", "updatedAt", "verdict"]
+    __properties: ClassVar[List[str]] = ["checkedAt", "email", "error", "id", "updatedAt", "verdict"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +96,8 @@ class NameVerificationItem(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "checkedAt": obj.get("checkedAt"),
+            "email": obj.get("email"),
             "error": obj.get("error"),
             "id": obj.get("id"),
             "updatedAt": obj.get("updatedAt"),

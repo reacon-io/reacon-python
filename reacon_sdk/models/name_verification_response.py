@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from reacon_sdk.models.name_pattern import NamePattern
 from reacon_sdk.models.name_verification_item import NameVerificationItem
 from reacon_sdk.models.verification_stage import VerificationStage
@@ -31,10 +32,15 @@ class NameVerificationResponse(BaseModel):
     NameVerificationResponse
     """ # noqa: E501
     global_stages: List[VerificationStage] = Field(alias="globalStages")
+    message: Optional[StrictStr] = None
+    next_retry_at: Optional[datetime] = Field(default=None, alias="nextRetryAt")
     patterns: List[NamePattern]
     results: List[NameVerificationItem]
+    retry_after_seconds: Optional[StrictInt] = Field(default=None, alias="retryAfterSeconds")
+    state: Optional[StrictStr] = Field(default=None, description="Known values: queued, processing. Clients preserve future values.")
+    updated_at: Optional[datetime] = Field(default=None, alias="updatedAt")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["globalStages", "patterns", "results"]
+    __properties: ClassVar[List[str]] = ["globalStages", "message", "nextRetryAt", "patterns", "results", "retryAfterSeconds", "state", "updatedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -114,8 +120,13 @@ class NameVerificationResponse(BaseModel):
 
         _data = {
             "globalStages": [VerificationStage.from_dict(_item) for _item in obj["globalStages"]] if obj.get("globalStages") is not None else None,
+            "message": obj.get("message"),
+            "nextRetryAt": obj.get("nextRetryAt"),
             "patterns": [NamePattern.from_dict(_item) for _item in obj["patterns"]] if obj.get("patterns") is not None else None,
-            "results": [NameVerificationItem.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None
+            "results": [NameVerificationItem.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None,
+            "retryAfterSeconds": obj.get("retryAfterSeconds"),
+            "state": obj.get("state"),
+            "updatedAt": obj.get("updatedAt")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
         # store additional fields in additional_properties

@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from reacon_sdk.models.verification_result import VerificationResult
 from reacon_sdk.models.verification_stage import VerificationStage
 from typing import Optional, Set
@@ -30,11 +31,15 @@ class VerificationResponse(BaseModel):
     """
     VerificationResponse
     """ # noqa: E501
+    message: Optional[StrictStr] = None
+    next_retry_at: Optional[datetime] = Field(default=None, description="When the mail server is asked again, if it said \"later\".", alias="nextRetryAt")
     result: VerificationResult
+    retry_after_seconds: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Seconds to wait before sending the request again; the same as the Retry-After header.", alias="retryAfterSeconds")
     stages: List[VerificationStage]
+    state: Optional[StrictStr] = Field(default=None, description="Only while the check is not finished: queued or processing. Clients preserve future values.")
     updated_at: datetime = Field(alias="updatedAt")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["result", "stages", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["message", "nextRetryAt", "result", "retryAfterSeconds", "stages", "state", "updatedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,8 +109,12 @@ class VerificationResponse(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "message": obj.get("message"),
+            "nextRetryAt": obj.get("nextRetryAt"),
             "result": VerificationResult.from_dict(obj["result"]) if obj.get("result") is not None else None,
+            "retryAfterSeconds": obj.get("retryAfterSeconds"),
             "stages": [VerificationStage.from_dict(_item) for _item in obj["stages"]] if obj.get("stages") is not None else None,
+            "state": obj.get("state"),
             "updatedAt": obj.get("updatedAt")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})

@@ -20,6 +20,8 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
+from reacon_sdk.models.last_clear_result import LastClearResult
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,11 +31,13 @@ class BatchVerificationError(BaseModel):
     BatchVerificationError
     """ # noqa: E501
     code: StrictStr
+    last_clear: Optional[LastClearResult] = Field(default=None, alias="lastClear")
     message: StrictStr
     remaining_credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="remainingCredits")
+    retry_after_seconds: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Seconds to wait before sending the request again; the same as the Retry-After header.", alias="retryAfterSeconds")
     updated_at: datetime = Field(alias="updatedAt")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["code", "message", "remainingCredits", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["code", "lastClear", "message", "remainingCredits", "retryAfterSeconds", "updatedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +81,9 @@ class BatchVerificationError(BaseModel):
             exclude_none=True,
             exclude_unset=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of last_clear
+        if self.last_clear:
+            _dict['lastClear'] = self.last_clear.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -95,8 +102,10 @@ class BatchVerificationError(BaseModel):
 
         _data = {
             "code": obj.get("code"),
+            "lastClear": LastClearResult.from_dict(obj["lastClear"]) if obj.get("lastClear") is not None else None,
             "message": obj.get("message"),
             "remainingCredits": obj.get("remainingCredits"),
+            "retryAfterSeconds": obj.get("retryAfterSeconds"),
             "updatedAt": obj.get("updatedAt")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})

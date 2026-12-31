@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from reacon_sdk.models.batch_verification_error import BatchVerificationError
+from reacon_sdk.models.verification_pending import VerificationPending
 from reacon_sdk.models.verification_result import VerificationResult
 from reacon_sdk.models.verification_stage import VerificationStage
 from typing import Optional, Set
@@ -28,14 +29,15 @@ from pydantic_core import to_jsonable_python
 
 class BatchVerificationItem(BaseModel):
     """
-    Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+    Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
     """ # noqa: E501
     email: StrictStr
     error: Optional[BatchVerificationError] = None
+    pending: Optional[VerificationPending] = None
     result: Optional[VerificationResult] = None
     stages: List[VerificationStage]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["email", "error", "result", "stages"]
+    __properties: ClassVar[List[str]] = ["email", "error", "pending", "result", "stages"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +84,9 @@ class BatchVerificationItem(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of error
         if self.error:
             _dict['error'] = self.error.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of pending
+        if self.pending:
+            _dict['pending'] = self.pending.to_dict()
         # override the default output from pydantic by calling `to_dict()` of result
         if self.result:
             _dict['result'] = self.result.to_dict()
@@ -110,6 +115,7 @@ class BatchVerificationItem(BaseModel):
         _data = {
             "email": obj.get("email"),
             "error": BatchVerificationError.from_dict(obj["error"]) if obj.get("error") is not None else None,
+            "pending": VerificationPending.from_dict(obj["pending"]) if obj.get("pending") is not None else None,
             "result": VerificationResult.from_dict(obj["result"]) if obj.get("result") is not None else None,
             "stages": [VerificationStage.from_dict(_item) for _item in obj["stages"]] if obj.get("stages") is not None else None
         }

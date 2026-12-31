@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,12 +28,13 @@ class CapabilityEmailFound(BaseModel):
     """
     CapabilityEmailFound
     """ # noqa: E501
+    checked_at: Optional[datetime] = Field(default=None, description="The day of the check behind the status, as midnight UTC. Missing when it is not known.", alias="checkedAt")
     confidence: Union[StrictFloat, StrictInt]
     email: StrictStr
     freshness: StrictStr
     status: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["confidence", "email", "freshness", "status"]
+    __properties: ClassVar[List[str]] = ["checkedAt", "confidence", "email", "freshness", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +95,7 @@ class CapabilityEmailFound(BaseModel):
             return cls.model_validate(obj)
 
         _data = {
+            "checkedAt": obj.get("checkedAt"),
             "confidence": obj.get("confidence"),
             "email": obj.get("email"),
             "freshness": obj.get("freshness"),
