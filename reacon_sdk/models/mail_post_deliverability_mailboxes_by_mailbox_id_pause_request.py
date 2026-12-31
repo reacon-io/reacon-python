@@ -28,7 +28,7 @@ class MailPostDeliverabilityMailboxesByMailboxIdPauseRequest(BaseModel):
     """
     MailPostDeliverabilityMailboxesByMailboxIdPauseRequest
     """ # noqa: E501
-    reason: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=500)]] = None
+    reason: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=500)]] = Field(default=None, description="Additional server validation applies; this structural schema does not express every contextual or cross-field rule.")
     __properties: ClassVar[List[str]] = ["reason"]
 
     model_config = ConfigDict(
