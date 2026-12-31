@@ -48,9 +48,10 @@ class EmailPageResultsInner(BaseModel):
     sources: Optional[List[EmailPageResultsInnerSourcesInner]] = Field(default=None, description="Always an empty list. Use listEmailMentions for the sources.")
     sources_next_cursor: Optional[StrictStr] = Field(default=None, description="Always null.", alias="sourcesNextCursor")
     status: StrictStr = Field(description="Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.")
+    status_checked_at: Optional[StrictStr] = None
     updated_at: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "status_checked_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -150,6 +151,11 @@ class EmailPageResultsInner(BaseModel):
         if self.sources_next_cursor is None and "sources_next_cursor" in self.model_fields_set:
             _dict['sourcesNextCursor'] = None
 
+        # set to None if status_checked_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.status_checked_at is None and "status_checked_at" in self.model_fields_set:
+            _dict['status_checked_at'] = None
+
         return _dict
 
     @classmethod
@@ -182,6 +188,7 @@ class EmailPageResultsInner(BaseModel):
             "sources": [EmailPageResultsInnerSourcesInner.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None,
             "sourcesNextCursor": obj.get("sourcesNextCursor"),
             "status": obj.get("status"),
+            "status_checked_at": obj.get("status_checked_at"),
             "updated_at": obj.get("updated_at")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})

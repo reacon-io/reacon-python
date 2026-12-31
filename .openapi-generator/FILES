@@ -173,6 +173,7 @@ reacon_sdk/models/integration_provider_list.py
 reacon_sdk/models/integration_provider_list_providers_inner.py
 reacon_sdk/models/integration_provider_list_providers_inner_connectability.py
 reacon_sdk/models/integration_provider_list_providers_inner_readiness.py
+reacon_sdk/models/last_clear_result.py
 reacon_sdk/models/lead_export_inner.py
 reacon_sdk/models/lead_export_inner_company.py
 reacon_sdk/models/lead_export_inner_person.py
@@ -673,6 +674,7 @@ reacon_sdk/models/update_lead_response.py
 reacon_sdk/models/update_lead_response_lead.py
 reacon_sdk/models/update_sheet_workflow_state_request.py
 reacon_sdk/models/verification_final.py
+reacon_sdk/models/verification_pending.py
 reacon_sdk/models/verification_progress.py
 reacon_sdk/models/verification_response.py
 reacon_sdk/models/verification_result.py

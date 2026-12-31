@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -29,8 +30,9 @@ class GetLeadResponseLeadVerification(BaseModel):
     """ # noqa: E501
     confidence_score: Optional[Union[StrictFloat, StrictInt]]
     status: Optional[StrictStr]
+    verified_at: Optional[datetime] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["confidence_score", "status"]
+    __properties: ClassVar[List[str]] = ["confidence_score", "status", "verified_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +91,11 @@ class GetLeadResponseLeadVerification(BaseModel):
         if self.status is None and "status" in self.model_fields_set:
             _dict['status'] = None
 
+        # set to None if verified_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.verified_at is None and "verified_at" in self.model_fields_set:
+            _dict['verified_at'] = None
+
         return _dict
 
     @classmethod
@@ -102,7 +109,8 @@ class GetLeadResponseLeadVerification(BaseModel):
 
         _data = {
             "confidence_score": obj.get("confidence_score"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "verified_at": obj.get("verified_at")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
         # store additional fields in additional_properties

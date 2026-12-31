@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from uuid import UUID
@@ -37,9 +38,10 @@ class ProductPerson(BaseModel):
     location: Optional[StrictStr]
     phone: Optional[StrictStr]
     position: Optional[StrictStr]
+    verification_checked_at: Optional[datetime] = Field(default=None, description="The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.", alias="verificationCheckedAt")
     verification_status: Optional[StrictStr] = Field(alias="verificationStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["confidence", "email", "firstName", "id", "lastName", "linkedin", "location", "phone", "position", "verificationStatus"]
+    __properties: ClassVar[List[str]] = ["confidence", "email", "firstName", "id", "lastName", "linkedin", "location", "phone", "position", "verificationCheckedAt", "verificationStatus"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -123,6 +125,11 @@ class ProductPerson(BaseModel):
         if self.position is None and "position" in self.model_fields_set:
             _dict['position'] = None
 
+        # set to None if verification_checked_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.verification_checked_at is None and "verification_checked_at" in self.model_fields_set:
+            _dict['verificationCheckedAt'] = None
+
         # set to None if verification_status (nullable) is None
         # and model_fields_set contains the field
         if self.verification_status is None and "verification_status" in self.model_fields_set:
@@ -149,6 +156,7 @@ class ProductPerson(BaseModel):
             "location": obj.get("location"),
             "phone": obj.get("phone"),
             "position": obj.get("position"),
+            "verificationCheckedAt": obj.get("verificationCheckedAt"),
             "verificationStatus": obj.get("verificationStatus")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})

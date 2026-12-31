@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from reacon_sdk.models.last_clear_result import LastClearResult
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,16 +30,20 @@ class VerificationResult(BaseModel):
     VerificationResult
     """ # noqa: E501
     accepts_all: Optional[StrictBool] = Field(alias="acceptsAll")
+    answer: Optional[StrictStr] = Field(default=None, description="What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.")
     cached: Optional[StrictBool] = None
     cache_policy: Optional[StrictStr] = Field(default=None, description="Known values: live, 1d, 1w, 1m. Clients preserve future values.", alias="cachePolicy")
     catch_all: StrictBool = Field(alias="catchAll")
-    disposable: StrictBool
+    checked_at: Optional[datetime] = Field(default=None, description="When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.", alias="checkedAt")
+    disposable: StrictBool = Field(description="Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.")
+    disposable_checked: Optional[StrictBool] = Field(default=None, description="Whether disposable was really tested. When it is false or missing, disposable says nothing.", alias="disposableChecked")
+    last_clear: Optional[LastClearResult] = Field(default=None, alias="lastClear")
     mx_host: Optional[StrictStr] = Field(default=None, alias="mxHost")
     resolved_ip: Optional[StrictStr] = Field(default=None, alias="resolvedIp")
     score: Optional[Union[StrictFloat, StrictInt]] = None
     status: StrictStr = Field(description="Known values: deliverable, risky, undeliverable. Clients preserve future values.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["acceptsAll", "cached", "cachePolicy", "catchAll", "disposable", "mxHost", "resolvedIp", "score", "status"]
+    __properties: ClassVar[List[str]] = ["acceptsAll", "answer", "cached", "cachePolicy", "catchAll", "checkedAt", "disposable", "disposableChecked", "lastClear", "mxHost", "resolvedIp", "score", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +87,9 @@ class VerificationResult(BaseModel):
             exclude_none=True,
             exclude_unset=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of last_clear
+        if self.last_clear:
+            _dict['lastClear'] = self.last_clear.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -104,10 +113,14 @@ class VerificationResult(BaseModel):
 
         _data = {
             "acceptsAll": obj.get("acceptsAll"),
+            "answer": obj.get("answer"),
             "cached": obj.get("cached"),
             "cachePolicy": obj.get("cachePolicy"),
             "catchAll": obj.get("catchAll"),
+            "checkedAt": obj.get("checkedAt"),
             "disposable": obj.get("disposable"),
+            "disposableChecked": obj.get("disposableChecked"),
+            "lastClear": LastClearResult.from_dict(obj["lastClear"]) if obj.get("lastClear") is not None else None,
             "mxHost": obj.get("mxHost"),
             "resolvedIp": obj.get("resolvedIp"),
             "score": obj.get("score"),

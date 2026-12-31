@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,9 @@ class NamePattern(BaseModel):
     """ # noqa: E501
     pattern: StrictStr
     score: Union[StrictFloat, StrictInt]
+    seen: Optional[StrictInt] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["pattern", "score"]
+    __properties: ClassVar[List[str]] = ["pattern", "score", "seen"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,7 +93,8 @@ class NamePattern(BaseModel):
 
         _data = {
             "pattern": obj.get("pattern"),
-            "score": obj.get("score")
+            "score": obj.get("score"),
+            "seen": obj.get("seen")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})
         # store additional fields in additional_properties

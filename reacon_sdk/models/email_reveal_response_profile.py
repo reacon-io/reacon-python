@@ -42,9 +42,10 @@ class EmailRevealResponseProfile(BaseModel):
     position: Optional[StrictStr] = None
     score: Union[StrictFloat, StrictInt]
     status: StrictStr = Field(description="Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.")
+    status_checked_at: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "status_checked_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -128,6 +129,11 @@ class EmailRevealResponseProfile(BaseModel):
         if self.position is None and "position" in self.model_fields_set:
             _dict['position'] = None
 
+        # set to None if status_checked_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.status_checked_at is None and "status_checked_at" in self.model_fields_set:
+            _dict['status_checked_at'] = None
+
         return _dict
 
     @classmethod
@@ -155,6 +161,7 @@ class EmailRevealResponseProfile(BaseModel):
             "position": obj.get("position"),
             "score": obj.get("score"),
             "status": obj.get("status"),
+            "status_checked_at": obj.get("status_checked_at"),
             "updated_at": obj.get("updated_at")
         }
         _obj = cls.model_validate({key: value for key, value in _data.items() if key in obj})

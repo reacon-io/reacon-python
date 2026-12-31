@@ -20,7 +20,9 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from reacon_sdk.models.api_validation_issue import ApiValidationIssue
+from reacon_sdk.models.last_clear_result import LastClearResult
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,13 +35,15 @@ class ApiError(BaseModel):
     details: Optional[StrictStr] = None
     error: StrictStr
     issues: Optional[List[ApiValidationIssue]] = None
+    last_clear: Optional[LastClearResult] = Field(default=None, alias="lastClear")
     message: Optional[StrictStr] = None
     remaining_credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="remainingCredits")
     request_id: Optional[StrictStr] = Field(default=None, alias="requestId")
+    retry_after_seconds: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Seconds to wait before sending the request again; the same as the Retry-After header.", alias="retryAfterSeconds")
     status_code: Optional[StrictInt] = Field(default=None, alias="statusCode")
     updated_at: Optional[datetime] = Field(default=None, alias="updatedAt")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["code", "details", "error", "issues", "message", "remainingCredits", "requestId", "statusCode", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["code", "details", "error", "issues", "lastClear", "message", "remainingCredits", "requestId", "retryAfterSeconds", "statusCode", "updatedAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +93,9 @@ class ApiError(BaseModel):
             for _item_issues in self.issues:
                 _items.append(_item_issues.to_dict() if _item_issues is not None else None)
             _dict['issues'] = _items
+        # override the default output from pydantic by calling `to_dict()` of last_clear
+        if self.last_clear:
+            _dict['lastClear'] = self.last_clear.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -110,9 +117,11 @@ class ApiError(BaseModel):
             "details": obj.get("details"),
             "error": obj.get("error"),
             "issues": [ApiValidationIssue.from_dict(_item) for _item in obj["issues"]] if obj.get("issues") is not None else None,
+            "lastClear": LastClearResult.from_dict(obj["lastClear"]) if obj.get("lastClear") is not None else None,
             "message": obj.get("message"),
             "remainingCredits": obj.get("remainingCredits"),
             "requestId": obj.get("requestId"),
+            "retryAfterSeconds": obj.get("retryAfterSeconds"),
             "statusCode": obj.get("statusCode"),
             "updatedAt": obj.get("updatedAt")
         }
