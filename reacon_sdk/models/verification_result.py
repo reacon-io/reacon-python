@@ -38,12 +38,13 @@ class VerificationResult(BaseModel):
     disposable: StrictBool = Field(description="Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.")
     disposable_checked: Optional[StrictBool] = Field(default=None, description="Whether disposable was really tested. When it is false or missing, disposable says nothing.", alias="disposableChecked")
     last_clear: Optional[LastClearResult] = Field(default=None, alias="lastClear")
+    mailbox_full: Optional[StrictBool] = Field(default=None, description="Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.", alias="mailboxFull")
     mx_host: Optional[StrictStr] = Field(default=None, alias="mxHost")
     resolved_ip: Optional[StrictStr] = Field(default=None, alias="resolvedIp")
     score: Optional[Union[StrictFloat, StrictInt]] = None
     status: StrictStr = Field(description="Known values: deliverable, risky, undeliverable. Clients preserve future values.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["acceptsAll", "answer", "cached", "cachePolicy", "catchAll", "checkedAt", "disposable", "disposableChecked", "lastClear", "mxHost", "resolvedIp", "score", "status"]
+    __properties: ClassVar[List[str]] = ["acceptsAll", "answer", "cached", "cachePolicy", "catchAll", "checkedAt", "disposable", "disposableChecked", "lastClear", "mailboxFull", "mxHost", "resolvedIp", "score", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -121,6 +122,7 @@ class VerificationResult(BaseModel):
             "disposable": obj.get("disposable"),
             "disposableChecked": obj.get("disposableChecked"),
             "lastClear": LastClearResult.from_dict(obj["lastClear"]) if obj.get("lastClear") is not None else None,
+            "mailboxFull": obj.get("mailboxFull"),
             "mxHost": obj.get("mxHost"),
             "resolvedIp": obj.get("resolvedIp"),
             "score": obj.get("score"),
