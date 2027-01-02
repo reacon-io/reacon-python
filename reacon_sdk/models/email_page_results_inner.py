@@ -38,6 +38,7 @@ class EmailPageResultsInner(BaseModel):
     full_name: Optional[StrictStr] = None
     has_accounts: Optional[StrictBool] = Field(default=None, description="Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.")
     id: StrictStr
+    insights_open: Optional[StrictBool] = Field(default=None, description="Whether your team has Web insights of this email open: asking for them again takes no credits. It says nothing about other teams.")
     last_name: Optional[StrictStr] = None
     last_seen: StrictStr
     linkedin: Optional[StrictStr] = None
@@ -52,7 +53,7 @@ class EmailPageResultsInner(BaseModel):
     status_checked_at: Optional[StrictStr] = None
     updated_at: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "has_accounts", "id", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "status_checked_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "has_accounts", "id", "insights_open", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "status_checked_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -179,6 +180,7 @@ class EmailPageResultsInner(BaseModel):
             "full_name": obj.get("full_name"),
             "has_accounts": obj.get("has_accounts"),
             "id": obj.get("id"),
+            "insights_open": obj.get("insights_open"),
             "last_name": obj.get("last_name"),
             "last_seen": obj.get("last_seen"),
             "linkedin": obj.get("linkedin"),
